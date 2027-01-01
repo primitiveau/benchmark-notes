@@ -1,0 +1,17 @@
+date_utc,board,task,gpu,submission_id,version,status,public_score_ms,comparison,public_board
+2026-12-18,777,conv2d_v3,A100,987008,Deterministic cuDNN FP32,passed,2556.230631510417,December control,https://www.gpumode.com/leaderboard/777?tab=rankings
+2027-01-01,777,conv2d_v3,A100,999379,Ordered CUDA tiles,failed validation,,other trial,https://www.gpumode.com/leaderboard/777?tab=rankings
+2027-01-01,777,conv2d_v3,A100,999456,Full-image FP64 FFT,passed,47.012096405029,other trial,https://www.gpumode.com/leaderboard/777?tab=rankings
+2027-01-01,777,conv2d_v3,A100,999462,Tiled FP64 FFT,passed,6.930773258209,other trial,https://www.gpumode.com/leaderboard/777?tab=rankings
+2027-01-01,777,conv2d_v3,A100,999469,Tiled FP32 FFT,passed,4.241700649261,other trial,https://www.gpumode.com/leaderboard/777?tab=rankings
+2027-01-01,777,conv2d_v3,A100,999501,Tiled FP32 FFT with Hermitian matrix product,passed,3.941876623366,selected,https://www.gpumode.com/leaderboard/777?tab=rankings
+2026-12-18,777,conv2d_v3,H100,986981,Deterministic cuDNN FP32,passed,75.262573242188,December control,https://www.gpumode.com/leaderboard/777?tab=rankings
+2027-01-01,777,conv2d_v3,H100,999391,Ordered CUDA tiles,passed,50.570570627848,other trial,https://www.gpumode.com/leaderboard/777?tab=rankings
+2027-01-01,777,conv2d_v3,H100,999424,Double-buffered CUDA tiles,passed,49.746378580729,other trial,https://www.gpumode.com/leaderboard/777?tab=rankings
+2027-01-01,777,conv2d_v3,H100,999473,Tiled FP32 FFT with ordered recomputation,passed,23.740914287567,other trial,https://www.gpumode.com/leaderboard/777?tab=rankings
+2027-01-01,777,conv2d_v3,H100,999509,Tiled FP32 FFT with three-stage ordered recomputation,passed,22.646880035400,selected,https://www.gpumode.com/leaderboard/777?tab=rankings
+2026-12-18,777,conv2d_v3,B200,987023,Deterministic cuDNN FP32,passed,60.557120005290,December control,https://www.gpumode.com/leaderboard/777?tab=rankings
+2027-01-01,777,conv2d_v3,B200,999388,Ordered CUDA tiles,passed,51.028341929118,other trial,https://www.gpumode.com/leaderboard/777?tab=rankings
+2027-01-01,777,conv2d_v3,B200,999429,Double-buffered CUDA tiles,passed,50.056543986003,other trial,https://www.gpumode.com/leaderboard/777?tab=rankings
+2027-01-01,777,conv2d_v3,B200,999472,Tiled FP32 FFT with ordered recomputation,passed,21.477940368652,other trial,https://www.gpumode.com/leaderboard/777?tab=rankings
+2027-01-01,777,conv2d_v3,B200,999510,Tiled FP32 FFT with three-stage ordered recomputation,passed,19.882585277557,selected,https://www.gpumode.com/leaderboard/777?tab=rankings

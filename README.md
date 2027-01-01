@@ -20,5 +20,6 @@
 | [Primitive Air memory use and browser scores](posts/06-browser-memory.md) | Air used 337 MiB and Chrome used 1,145 MiB after WebXPRT 5. Scores were 96 and 99, respectively. |
 | [Primitive Memory under concurrent writes](posts/07-memory-under-ingest.md) | With 96 readable records, p95 latency was 4.52 ms for local scoring and 12.50 ms for Qdrant exact REST. |
 | [Batch size and retrieval performance on the RTX 5060](posts/08-rtx5060-quantization-and-batching.md) | Faiss batches of 32 reduced energy per query by 93.3–93.6% and increased p95 service time. |
+| [Tiled convolution on GPU MODE](posts/09-gpu-mode-convolution.md) | Public time fell from 2,556.231 to 3.942 ms on A100, from 75.263 to 22.647 ms on H100 and from 60.557 to 19.883 ms on B200. |
 
-[Measurements for experiments 1–7](measurements.csv) · [Primesieve runs](posts/04-primesieve-runs.csv) · [RTX 5060 screening results](posts/08-rtx5060-screen.csv) · [RTX 5060 repeat measurements](posts/08-rtx5060-confirmation.csv)
+[Measurements for experiments 1–7](measurements.csv) · [Primesieve runs](posts/04-primesieve-runs.csv) · [RTX 5060 screening results](posts/08-rtx5060-screen.csv) · [RTX 5060 repeat measurements](posts/08-rtx5060-confirmation.csv) · [GPU MODE convolution runs](posts/09-gpu-mode-convolution.csv)
