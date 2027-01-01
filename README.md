@@ -1,10 +1,10 @@
-# Primitive benchmark notes
+# Primitive benchmarks
 
-Short write-ups from our work on GPU kernels, exact search, compression, and browsers. Each post names the workload, the comparison, and what the measurement covers.
+[**Browse all 50 results**](fifty/README.md) · [Download the numbers](fifty/measurements.csv) · [How we measured them](fifty/METHODS.md)
 
-**[Explore 50 results with receipts](fifty/README.md)** · [145 distinct comparisons](fifty/measurements.csv) · [Check the arithmetic](fifty/METHODS.md)
+We ran [10,000 searches on an RTX 5060](fifty/receipts/01.md) in 24.84 ms, [packed a billion bytes of Wikipedia](fifty/receipts/07.md) into 135.4 MB and [taught a tiny flight controller](fifty/receipts/10.md) to clear 256 courses it had never seen.
 
-The collection includes the controls that beat us, from Zstandard on a billion bytes of Wikipedia to RadixSpline on a million book lookups.
+## Lab notes
 
 | Post | Result |
 |---|---|

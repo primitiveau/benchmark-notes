@@ -1,26 +1,29 @@
-# Reading and verifying the results
+# How we measured it
 
-[All 50 findings](README.md) · [Numeric export](results.json) · [CSV](measurements.csv)
+[All 50](README.md) · [CSV](measurements.csv) · [JSON](results.json)
 
-Primitive selected these findings from previously recorded experiments. We prioritised named controls, interpretable outputs and substantial changes. Selection favours interesting effects and includes counterexamples. No new timing runs were made for this collection. Repeated workloads and related experiments mean there are fewer than 50 independent studies.
+Each page covers one experiment or a question we asked about a larger run. The tables use the timings and scores we recorded at the time. The full figures are in the CSV and JSON.
 
-### What the receipts contain
+## Reading the tables
 
-- Each receipt has a stable two-digit number. Comparison IDs such as M001 identify measured pairs within this edition. Receipts 19 and 46 share the same mixed-queue control. That accounts for 146 rows and 145 distinct comparison IDs.
-- Dates are the dates recorded in the research ledger. Baseline and candidate labels identify the two runs. In a control row the candidate can be a competing implementation. The CSV field `better` gives the preferred direction of the measured quantity.
-- Tables round figures for reading. The CSV and JSON retain the exported values. A score marked as a ratio is a fraction, so 0.95 means 95%. The reference row for an absolute result provides context. A perfect count can be a tie.
-- Speedup equals reference time divided by candidate time. A reduction is the fraction of the reference value saved. A result such as −58.40% means 58.40% less time. Receipt 39 uses a median of ratios. Receipt 26 pools two seeds. Receipts 34 and 35 compare paired batch energy readings.
-- Each energy figure covers the specified CPU package, GPU board or the two together. A board may draw power during CPU work. These are gross component measurements. Wall power, cooling and unmeasured components are unknown.
-- Timings in different receipts can have different input sizes, hardware, transfer boundaries, worker counts, quality requirements and warmup policies. Avoid ranking across those boundaries. Some tests were on shared hardware. Receipt 04 identifies a discrepancy between the guest and host timers.
+A speedup of 2× means the same job took half the time. For instance, the SIFT1M batch took 465.1658 ms with Faiss and 24.8392 ms with Primitive. Dividing the first time by the second gives 18.73×. In the [decoder test](receipts/39.md) we calculated the saving separately for each file and took the median.
 
-### Check the arithmetic
+Recall@10 tells us how much of the required set appeared in the first ten results. If a task calls for four skills and we find three of them, that’s 75% recall. A complete set means we found all four. nDCG@5 also takes their order into account.
 
-From this directory with Python 3.9 or later, run
+Energy figures cover the CPU package, the GPU board or both, as marked. A GPU can draw power while the CPU does the work. We counted that draw when measuring both components. We didn’t meter the wall socket.
+
+The test pages describe the hardware, warmup and timing boundaries where recorded. Some timings include copying data to the GPU and bringing the results back. Others time work on data already in device memory.
+
+## Working with the CSV
+
+Use the two-digit ID to find a test. Each measured pair also has a record number. There are 146 rows and 145 distinct pairs because [19](receipts/19.md) and [46](receipts/46.md) use the same mixed browser queue as a reference. The `better` column tells you whether a higher or lower value is preferable.
+
+## Checking the arithmetic
+
+Run this from the `fifty` directory with Python 3.9 or later.
 
 ```sh
 python check.py
 ```
 
-The standard-library check validates checksums, recomputes 50 headline numbers, matches the CSV against JSON and checks repeated comparison IDs. For receipt 39 it checks the ten decoded time pairs against the summed totals. SHA-256 detects changes against the published manifest. The repository commit identifies the release.
-
-This is a publication of measurement summaries. Original workloads, private implementations, raw machine logs, user data and private paths stay outside this release. The script checks internal consistency. Independent performance reproduction requires a separate run with the same data, hardware conditions and output requirements.
+The script checks the file hashes, compares the CSV and JSON, and recalculates all 50 figures. It works offline using the Python standard library. The original software, inputs and machine logs stay private, so this checks the published data without rerunning the experiments.
