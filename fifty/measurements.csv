@@ -1,0 +1,147 @@
+id,record,date,measure,baseline,baseline_value,candidate,candidate_value,unit,better
+01,M001,2026-12-20,"Batch time, process A",Faiss 1.16.1 GPU FlatL2 FP32,465.1658,Primitive fused exact,24.839199999999998,ms,lower
+01,M002,2026-12-20,"Batch time, process B",Faiss 1.16.1 GPU FlatL2 FP32,467.0227,Primitive fused exact,25.01245,ms,lower
+01,M003,2026-12-20,"Duplicate keys, process A",Faiss,0.696746,Primitive fused,3.3312835,ms,lower
+01,M004,2026-12-20,"Duplicate keys, process B",Faiss,11.574447500000002,Primitive fused,4.3484805,ms,lower
+01,M005,2026-12-30,"Later approximate search, original order",Primitive fused,26.17925,CAGRA-32x1,25.28575,ms,lower
+02,M006,2027-01-01,Selective query time,Everything 1.4.1 live SDK,56.2296,Foundry hybrid index,4.1889,ms,lower
+02,M007,2027-01-01,"Dense query time, case 03",Foundry original direct SQLite scan,5.1974,Foundry hybrid index,5.3383,ms,lower
+03,M008,2027-01-01,Coding Recall@10,BM25,0.6114619883040936,Primitive coverage,0.9564766081871345,ratio,higher
+03,M009,2027-01-01,Coding nDCG@10,BM25,0.5542466132826455,Primitive coverage,0.9366583000615175,ratio,higher
+03,M010,2027-01-01,"Recall@10, imports present",Primitive coverage,0.9564766081871345,Product variant,0.9258479532163743,ratio,higher
+03,M011,2027-01-01,"Recall@10, imports removed",SQLite,0.2136111111111111,Product variant,0.2177923976608187,ratio,higher
+03,M012,2027-01-01,"Full sets, imports present",BM25,332,Product variant,921,tasks,higher
+03,M013,2027-01-01,"Full sets, imports present",Primitive coverage,1000,Product variant,921,tasks,higher
+04,M014,2027-01-01,Decode time,Window,241.38441894399875,Quad,100.42332025899668,s,lower
+04,M015,2027-01-01,Total package,Window,280730744,Quad,282124426,bytes,lower
+04,M016,2027-01-01,"Round trip, CPU + board",Window,37314.223265,Quad,17436.09871,J,lower
+04,M017,2027-01-01,Decode time,Window,241.38441894399875,Zstd,2.3505851779991644,s,lower
+04,M018,2027-01-01,Total package,Window,280730744,Zstd,272769802,bytes,lower
+05,M019,2026-12-17,Exact micro F1,SHIELD / token features,42.810180559745824,SHIELD / token features + context,82.49866585565992,percent,higher
+05,M020,2026-12-17,Entirely correct,SHIELD / token features,903,SHIELD / token features + context,33942,rows,higher
+05,M021,2026-12-17,Residual exposure,SHIELD / token features,85779,SHIELD / token features + context,47638,rows,lower
+05,M022,2026-12-17,Inference time,SHIELD / token features,77.8071815000003,SHIELD / token features + context,359.95558040000105,s,lower
+06,M023,2026-12-18,All sessions at 5,Session BM25,391,Combined expanded search,440,questions,higher
+06,M024,2026-12-18,All sessions at 5,Session BM25,391,Expanded BM25,423,questions,higher
+06,M025,2026-12-18,All sessions at 5,Session BM25,391,Expanded Paper,421,questions,higher
+07,M026,2026-12-31,Full package,LN32 / two-window hard,135485223,LT33,135407770,bytes,lower
+07,M027,2026-12-31,"Full package, half reset",LN32 / two-window hard,135485223,HD33,248943264,bytes,lower
+07,M028,2026-12-31,"Full package, resets disabled",LN32 / two-window hard,135485223,NR33,238626221,bytes,lower
+07,M029,2026-12-31,"Full package, delayed reset",LN32 / two-window hard,135485223,LN33,135522952,bytes,lower
+08,M030,2026-12-30,"DEEP batch, run A",Faiss FP32 FlatL2,448.30245,INT8 cutoff + FP64 refinement,54.6236,ms,lower
+08,M031,2026-12-30,"DEEP batch, run B",Faiss FP32 FlatL2,459.38635,INT8 cutoff + FP64 refinement,55.7692,ms,lower
+08,M032,2026-12-30,"DBpedia, 2,048 queries",Faiss FP32 FlatL2,47.9792,INT8 cutoff + FP64 refinement,85.0488,ms,lower
+09,M033,2026-12-17,Time to checked model,EDA-Kissat-v2,1.9169641464977758,SOLVER 8-bit + EDA-v2,1.1224838124999224,s,lower
+09,M034,2026-12-17,CPU package,EDA-Kissat-v2,166.5479000004,SOLVER 8-bit + EDA-v2,87.9551499996,J,lower
+10,M035,2026-12-14,Completed courses,Reference pilot,256,49-parameter learned pilot,256,courses,higher
+11,M036,2027-01-01,Holdout time,archive-iterator,65.51750000000001,adaptive,7.163600000000001,ms,lower
+11,M037,2027-01-01,Holdout time,archive-iterator,65.51750000000001,legacy-p251,7.466800000000001,ms,lower
+11,M038,2027-01-01,Holdout time,archive-iterator,65.51750000000001,Original,7.601299999999998,ms,lower
+11,M039,2027-01-01,Holdout time,archive-iterator,65.51750000000001,primesieve,67.11680000000001,ms,lower
+12,M040,2026-12-18,Prompt tokens,2B / full text / 640,10657756,2B / search / 640,736998,tokens,lower
+12,M041,2026-12-18,Full credit,2B / full text / 640,8,2B / search / 640,15,answers,higher
+12,M042,2026-12-18,Total time,2B / full text / 640,968.9364739000011,2B / search / 640,294.7880745000002,s,lower
+12,M043,2026-12-18,Output limit reached,2B / full text / 640,29,2B / search / 640,31,answers,lower
+12,M044,2026-12-18,CPU package,2B / full text / 640,52204.8101099976,2B / search / 640,15733.1662499988,J,lower
+12,M045,2026-12-18,GPU board,2B / full text / 640,138794.371,2B / search / 640,41899.974,J,lower
+13,M046,2027-01-01,Range reads,Per-file Zstd 3,0.023594223958348773,256 KiB indexed control,0.000566281597230045,s/work,lower
+13,M047,2027-01-01,Range reads,Per-file Zstd 3,0.023594223958348773,Share exact blocks,0.00044596111112898344,s/work,lower
+13,M048,2027-01-01,Range reads,256 KiB indexed control,0.000566281597230045,Share exact blocks,0.00044596111112898344,s/work,lower
+14,M049,2027-01-01,Layout burst,Original Air,0.968201700001373,Geometry guard,0.10978780000004917,s,lower
+14,M050,2027-01-01,CPU + board,Original Air,94.8251549976,Geometry guard,10.43038,J,lower
+14,M051,2027-01-01,Shell size,Original Air,203264,Geometry guard,203264,B,lower
+15,M052,2027-01-01,Peak decoder RSS,Original,1255572,Window,5416,KiB,lower
+16,M053,2026-12-16,Time per pass,NumPy field transform,0.3255892999986827,Compiled Primitive field transform,0.04644479999959003,seconds,lower
+17,M054,2027-01-01,MedCalc Recall@10,BM25,0.6918181818181818,Primitive coverage,0.98,ratio,higher
+17,M055,2027-01-01,SRA overall Recall@10,BM25,0.593253086419753,Primitive coverage,0.7553179012345679,ratio,higher
+17,M056,2027-01-01,LogicBench Recall@10,BM25,0.3605263157894737,Primitive coverage,0.29342105263157897,ratio,higher
+17,M057,2027-01-01,CHAMP Recall@10,BM25,0.3609865470852018,Primitive coverage,0.35575485799701045,ratio,higher
+18,M058,2026-12-14,Catalan,Independent rank-bisection,107.09499998483807,Direct select,0.04439998883754015,ms/batch,lower
+18,M059,2026-12-14,Motzkin,Independent rank-bisection,106.7890000413172,Direct select,0.045599997974932194,ms/batch,lower
+19,M060,2027-01-01,Mixed replay p95,Current Gearbox,3079.6799000017927,Capability-aware Gearbox,468.29349999461556,ms,lower
+19,M061,2027-01-01,Mixed replay p95,Fixed Headless Shell,1242.002799997863,Current Gearbox,3079.6799000017927,ms,lower
+19,M062,2027-01-01,CPU + board per pass,Fixed Headless Shell,16.221715645853333,Current Gearbox,22.968765041691665,J,lower
+19,M063,2027-01-01,CPU + board per pass,Current Gearbox,22.968765041691665,Capability-aware Gearbox,5.465798395818334,J,lower
+19,M064,2027-01-01,Separate mixed queue p95,Fixed Headless Shell,153.3661000066786,Gearbox,3053.580599997076,ms,lower
+20,M065,2026-12-16,Lookup time,Full-array binary search,585.815266,Primitive prefix 20-bit,262.176492,ns/lookup,lower
+20,M066,2026-12-16,Lookup time,Full-array binary search,585.815266,"RadixSpline 18-bit, max error 32",190.817644,ns/lookup,lower
+20,M067,2026-12-16,Lookup time,Full-array binary search,585.815266,SOSD RadixBinarySearch 20-bit,265.529141,ns/lookup,lower
+21,M068,2027-01-01,Round trip,Eager,1.5784608000030858,Lazy,0.6148482000062359,s,lower
+21,M069,2027-01-01,Archive size,Eager,346193,Lazy,346193,bytes,lower
+21,M070,2027-01-01,CPU per round trip,Eager,94.88844,Lazy,34.3975200012,J,lower
+21,M071,2027-01-01,Archive with decoder,Plain,359196,Lazy,359198,bytes,lower
+21,M072,2027-01-01,Round trip,Plain,0.5594051000007312,Lazy,0.6148482000062359,s,lower
+22,M073,2027-01-01,Mean recall,ElasticRoot,0.6832291666666667,Primitive,0.8984375,ratio,higher
+22,M074,2027-01-01,Complete sets,ElasticRoot,71,Primitive,122,tasks,higher
+22,M075,2027-01-01,Batch time,ElasticRoot,83.57850000174949,Primitive,7522.207299996808,ms,lower
+22,M076,2027-01-01,Complete sets,Elasticsearch,1,Primitive,122,tasks,higher
+23,M077,2027-01-01,Package size,Zstd identity B,31427613,Implicit spaces,27318626,bytes,lower
+23,M078,2027-01-01,Repeat A,Zstd identity B,31427613,Implicit spaces,27318626,bytes,lower
+23,M079,2027-01-01,Repeat B,Zstd identity B,31427613,Implicit spaces,27318626,bytes,lower
+23,M080,2027-01-01,Separate trit comparison,Zstd identity A,31425827,Trit packing,41557792,bytes,lower
+23,M081,2027-01-01,Round trip,Zstd identity B,2.3715593999986595,Implicit spaces,3.4770412999969267,s,lower
+23,M082,2027-01-01,CPU per round trip,Zstd identity B,149.8818750012,Implicit spaces,199.1206049976,J,lower
+24,M083,2027-01-01,Selective batch,Elasticsearch,26.63018666668601,Primitive,11.127710000194687,ms,lower
+24,M084,2027-01-01,CPU per selective request,Elasticsearch,16.95364903846154,Primitive,6.891576923076922,mJ,lower
+24,M085,2027-01-01,Frequent terms,Elasticsearch,11.136591666703074,Primitive,24.05559166678965,ms,lower
+25,M086,2027-01-01,Build time,Original builder,18.447616199999175,Cached builder,5.171049099997617,s,lower
+25,M087,2027-01-01,CPU package,Original builder,998.478315,Cached builder,318.51216,J,lower
+26,M088,2027-01-01,"Top five, seed A",Frozen pool,93,Feedback,130,hits,higher
+26,M089,2027-01-01,"Top five, seed B",Frozen pool,98,Feedback,125,hits,higher
+26,M090,2027-01-01,"Top five, seed A",80/20 rotation,120,Feedback,130,hits,higher
+26,M091,2027-01-01,"Top five, seed A",BM25 on learned pool,125,Feedback,130,hits,higher
+26,M092,2027-01-01,"Top five, seed B",BM25 on learned pool,124,Feedback,125,hits,higher
+27,M093,2027-01-01,Parent time,Original parent,1.1949701000048663,Cached parent,0.21995649999735178,s,lower
+27,M094,2027-01-01,Subprofile time,Original child,1.0174482000002172,Cached child,0.24715950000245357,s,lower
+27,M095,2027-01-01,Parent CPU,Original parent,75.6535350024,Cached parent,11.4650249976,J,lower
+27,M096,2027-01-01,Subprofile CPU,Original child,56.99817,Cached child,15.2490299976,J,lower
+28,M097,2027-01-01,nDCG@5,BM25,0.5808312340204008,Evolved weights,0.8872040216207594,ratio,higher
+28,M098,2027-01-01,nDCG@5,BM25,0.5808312340204008,Fixed weights,0.8604002436075029,ratio,higher
+29,M099,2026-12-29,Shared versions,cpu_shared,20.2478,gpu_warp_shared,4.69104,ms,lower
+29,M100,2026-12-29,Binary versions,cpu_binary,738.595,gpu_binary,7.55712,ms,lower
+29,M101,2026-12-29,Mixed versions,cpu_mixed,404.073,gpu_mixed,5.41158,ms,lower
+29,M102,2026-12-29,Two GPU versions,gpu_serial_shared,7.45493,gpu_warp_shared,4.69104,ms,lower
+30,M103,2026-12-29,Distinct inputs,Ryzen 7 SIMD,227339.9293,5060 with copies,11480.9518,ms,lower
+30,M104,2026-12-29,Separate chained workload,Ryzen 7 SIMD,78330.7892,5060 with transfers,10383.76,ms,lower
+31,M105,2026-12-10,Single resident call,"CPU lut joined, 8 CPU workers",22885.3,"GPU div joined, 128 threads/block",2786.9,us,lower
+32,M106,2026-12-12,Host to host,"Native CPU, one worker",35.791212,CUDA pinned host return,0.19963,ms/batch,lower
+33,M107,2026-12-30,Fractional perturbation A,Faiss FP32 FlatL2,498.0853,INT8 cutoff + FP64 refinement,54.8486,ms,lower
+33,M108,2026-12-30,Fractional perturbation B,Faiss FP32 FlatL2,497.9817,INT8 cutoff + FP64 refinement,53.95745,ms,lower
+34,M109,2026-12-31,"CPU + board, round A",Ryzen CPU,104.74849009801979,RTX 5060 CUDA,35.80305683355886,mJ/batch,lower
+34,M110,2026-12-31,"CPU + board, round B",Ryzen CPU,81.49908609823571,RTX 5060 CUDA,43.504672767276766,mJ/batch,lower
+34,M111,2026-12-31,Median time A,Ryzen CPU,1.03035,RTX 5060 CUDA,0.3899,ms,lower
+34,M112,2026-12-31,Median time B,Ryzen CPU,0.9973,RTX 5060 CUDA,0.392,ms,lower
+35,M113,2026-12-31,"1% eligible, A",Ryzen CPU,3.241185639692033,RTX 5060 CUDA,13.843685405853856,mJ/batch,lower
+35,M114,2026-12-31,"1% eligible, B",Ryzen CPU,3.81444984372093,RTX 5060 CUDA,15.545277660948368,mJ/batch,lower
+35,M115,2026-12-31,"10% eligible, A",Ryzen CPU,16.076280264553215,RTX 5060 CUDA,12.846322475274476,mJ/batch,lower
+35,M116,2026-12-31,"10% eligible, B",Ryzen CPU,20.293400688437842,RTX 5060 CUDA,14.87301053545292,mJ/batch,lower
+35,M117,2026-12-31,"50% eligible, A",Ryzen CPU,34.16821305841925,RTX 5060 CUDA,19.011963007303102,mJ/batch,lower
+35,M118,2026-12-31,"50% eligible, B",Ryzen CPU,32.228078363659066,RTX 5060 CUDA,20.331985544217687,mJ/batch,lower
+36,M119,2026-12-18,Geometric mean time,Shared counters and merge,12.485755059421479,Optimised histogram,8.086608697484124,µs,lower
+37,M120,2026-12-31,Median batch time,Full decode,627.0219,Indexed access,6.8354,ms,lower
+37,M121,2026-12-31,CPU + board per batch,Full decode,38793.111666666664,Indexed access,421.3864482924138,mJ/batch,lower
+38,M122,2027-01-01,Total package,Plain,306575532,Bare,280735606,bytes,lower
+38,M123,2027-01-01,Round trip,Plain,388.69385039999906,Bare,377.0987074000004,s,lower
+39,M124,2027-01-01,Sum of ten decode times,Window,8.362818502006121,Mask,7.814445093994436,s,lower
+40,M125,2027-01-01,Full batch,Parallel file queue,0.4328873000049498,Largest files first,0.3819748999958392,s/work,lower
+41,M126,2026-12-18,Time to host output,"CPU C/OpenMP 16 threads, median of 3",79.8427,"RTX 5060 driver-API PTX host-to-host, median of 3",8.1606,s,lower
+42,M127,2027-01-01,Request p95,Local scorer,61.722788,Qdrant exact REST,43.0301495,ms,lower
+42,M128,2027-01-01,CPU + board,Local scorer,4.6612122222,Qdrant exact REST,2.8108877777777774,J/query,lower
+43,M129,2027-01-01,Host RSS,Faiss CPU Flat,323.89453125,Primitive CertScan VNNI,57.765625,MiB,lower
+43,M130,2027-01-01,Query p95,Faiss CPU selector,0.25263925,Primitive CertScan VNNI,0.64511025,ms,lower
+43,M131,2027-01-01,Host RSS,Faiss CPU Flat,323.89453125,Faiss CPU selector,456.3671875,MiB,lower
+44,M132,2026-12-17,Public answers matched,Last short integer,0,PROOF with Python,30,correct answers,higher
+44,M133,2026-12-17,Public answers matched,Qwen 0.5B / direct CPU,0,OHIO / Codex + Python,30,correct of 30,higher
+45,M134,2026-12-14,Unseen courses,Chromatic teacher rule,252,Trained chromatic network,253,courses,higher
+45,M135,2026-12-14,Unseen courses,Classic teacher rule,37,Chromatic teacher rule,252,courses,higher
+45,M136,2026-12-14,"Built-in courses, cue zeroed",Classic network,23,Chromatic network with cue input set to zero,89,courses,higher
+46,M137,2027-01-01,Fixed block p95,Fixed Headless Shell,165.5218000014429,Gearbox,44.236699999601115,ms,lower
+46,M138,2027-01-01,CPU per verified request,Fixed Headless Shell,4.6388652604375,Gearbox,0.6702181770875,J,lower
+46,M064,2027-01-01,Different mixed queue p95,Fixed Headless Shell,153.3661000066786,Gearbox,3053.580599997076,ms,lower
+47,M139,2027-01-01,Shell size,Original,203264,Shared runtime,97792,B,lower
+48,M140,2027-01-01,Sustained batch,SQLite,13.44445499998983,FileMatch,2.5399872727244985,ms,lower
+48,M141,2027-01-01,CPU per query,SQLite,6.1913050698776235,FileMatch,1.1222871502972027,mJ,lower
+49,M142,2027-01-01,Fresh mask,NumPy,2.418948333373313,Subset KNN,0.9760316666264165,ms,lower
+49,M143,2027-01-01,Fresh mask,SciPy,8.228514166633735,Subset KNN,0.9760316666264165,ms,lower
+49,M144,2027-01-01,Earlier SIFT test,NumPy,2.0365008333101287,Subset KNN,2.527132499987298,ms,lower
+50,M145,2026-12-31,Median round trip,PB18 / two sections,27.791680699999688,HN31 / two sections,20.03862530000015,s,lower

@@ -2,6 +2,10 @@
 
 Short write-ups from our work on GPU kernels, exact search, compression, and browsers. Each post names the workload, the comparison, and what the measurement covers.
 
+**[Explore 50 results with receipts](fifty/README.md)** · [145 distinct comparisons](fifty/measurements.csv) · [Check the arithmetic](fifty/METHODS.md)
+
+The collection includes the controls that beat us, from Zstandard on a billion bytes of Wikipedia to RadixSpline on a million book lookups.
+
 | Post | Result |
 |---|---|
 | [10,000 exact SIFT1M queries in 27 ms](posts/01-sift1m-exact-search.md) | RTX 5060 batch search against Faiss FP32, FP16, and cuVS CAGRA |

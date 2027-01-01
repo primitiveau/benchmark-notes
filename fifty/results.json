@@ -1,0 +1,2358 @@
+[
+  {
+    "id": "01",
+    "headline": "18.73×",
+    "metric": "speedup",
+    "title": "Exact GPU search across a million vectors",
+    "category": "Search",
+    "observation": "On SIFT1M, Primitive returned the exact top ten for 10,000 queries in 24.84 ms on an RTX 5060. Faiss 1.16.1 GPU FlatL2 took 465.17 ms.",
+    "limits": "64 paired trials per process included the Windows pipe. Data was already resident. Two tie-heavy trials gave opposite speed results. A later CAGRA run was slightly faster at 97.754% lowest observed recall versus 100% for Primitive.",
+    "calculation": "reference time ÷ candidate time",
+    "method": "time_ratio",
+    "measurements": [
+      {
+        "record": "M001",
+        "date": "2026-12-20",
+        "measure": "Batch time, process A",
+        "baseline": "Faiss 1.16.1 GPU FlatL2 FP32",
+        "baseline_value": 465.1658,
+        "candidate": "Primitive fused exact",
+        "candidate_value": 24.839199999999998,
+        "unit": "ms",
+        "better": "lower"
+      },
+      {
+        "record": "M002",
+        "date": "2026-12-20",
+        "measure": "Batch time, process B",
+        "baseline": "Faiss 1.16.1 GPU FlatL2 FP32",
+        "baseline_value": 467.0227,
+        "candidate": "Primitive fused exact",
+        "candidate_value": 25.01245,
+        "unit": "ms",
+        "better": "lower"
+      },
+      {
+        "record": "M003",
+        "date": "2026-12-20",
+        "measure": "Duplicate keys, process A",
+        "baseline": "Faiss",
+        "baseline_value": 0.696746,
+        "candidate": "Primitive fused",
+        "candidate_value": 3.3312835,
+        "unit": "ms",
+        "better": "lower"
+      },
+      {
+        "record": "M004",
+        "date": "2026-12-20",
+        "measure": "Duplicate keys, process B",
+        "baseline": "Faiss",
+        "baseline_value": 11.574447500000002,
+        "candidate": "Primitive fused",
+        "candidate_value": 4.3484805,
+        "unit": "ms",
+        "better": "lower"
+      },
+      {
+        "record": "M005",
+        "date": "2026-12-30",
+        "measure": "Later approximate search, original order",
+        "baseline": "Primitive fused",
+        "baseline_value": 26.17925,
+        "candidate": "CAGRA-32x1",
+        "candidate_value": 25.28575,
+        "unit": "ms",
+        "better": "lower"
+      }
+    ]
+  },
+  {
+    "id": "02",
+    "headline": "13.42×",
+    "metric": "speedup",
+    "title": "Selective filename search across 5.48 million files",
+    "category": "Search",
+    "observation": "Foundry returned complete matching paths and sizes in 4.19 ms versus 56.23 ms for the Everything 1.4.1 SDK.",
+    "limits": "Five warm substring queries with 1–99 hits, seven repeats each. Reported as the median of query medians. Excludes index building, five incompatible cases and two empty controls. The original scan still won on dense results.",
+    "calculation": "reference time ÷ candidate time",
+    "method": "time_ratio",
+    "measurements": [
+      {
+        "record": "M006",
+        "date": "2027-01-01",
+        "measure": "Selective query time",
+        "baseline": "Everything 1.4.1 live SDK",
+        "baseline_value": 56.2296,
+        "candidate": "Foundry hybrid index",
+        "candidate_value": 4.1889,
+        "unit": "ms",
+        "better": "lower"
+      },
+      {
+        "record": "M007",
+        "date": "2027-01-01",
+        "measure": "Dense query time, case 03",
+        "baseline": "Foundry original direct SQLite scan",
+        "baseline_value": 5.1974,
+        "candidate": "Foundry hybrid index",
+        "candidate_value": 5.3383,
+        "unit": "ms",
+        "better": "lower"
+      }
+    ]
+  },
+  {
+    "id": "03",
+    "headline": "95.65%",
+    "metric": "Recall@10",
+    "title": "Finding coding skills in a catalogue of 26,262",
+    "category": "AI & skills",
+    "observation": "Primitive lifted Recall@10 from 61.15% with BM25 to 95.65% on 1,140 SRA coding tasks. It returned every required skill on 1,000 tasks.",
+    "limits": "These requests contained imports. A separate product variant fell from 92.58% to 21.78% when imports were stripped. This measures retrieval only.",
+    "calculation": "candidate fraction × 100",
+    "method": "score",
+    "measurements": [
+      {
+        "record": "M008",
+        "date": "2027-01-01",
+        "measure": "Coding Recall@10",
+        "baseline": "BM25",
+        "baseline_value": 0.6114619883040936,
+        "candidate": "Primitive coverage",
+        "candidate_value": 0.9564766081871345,
+        "unit": "ratio",
+        "better": "higher"
+      },
+      {
+        "record": "M009",
+        "date": "2027-01-01",
+        "measure": "Coding nDCG@10",
+        "baseline": "BM25",
+        "baseline_value": 0.5542466132826455,
+        "candidate": "Primitive coverage",
+        "candidate_value": 0.9366583000615175,
+        "unit": "ratio",
+        "better": "higher"
+      },
+      {
+        "record": "M010",
+        "date": "2027-01-01",
+        "measure": "Recall@10, imports present",
+        "baseline": "Primitive coverage",
+        "baseline_value": 0.9564766081871345,
+        "candidate": "Product variant",
+        "candidate_value": 0.9258479532163743,
+        "unit": "ratio",
+        "better": "higher"
+      },
+      {
+        "record": "M011",
+        "date": "2027-01-01",
+        "measure": "Recall@10, imports removed",
+        "baseline": "SQLite",
+        "baseline_value": 0.2136111111111111,
+        "candidate": "Product variant",
+        "candidate_value": 0.2177923976608187,
+        "unit": "ratio",
+        "better": "higher"
+      },
+      {
+        "record": "M012",
+        "date": "2027-01-01",
+        "measure": "Full sets, imports present",
+        "baseline": "BM25",
+        "baseline_value": 332,
+        "candidate": "Product variant",
+        "candidate_value": 921,
+        "unit": "tasks",
+        "better": "higher"
+      },
+      {
+        "record": "M013",
+        "date": "2027-01-01",
+        "measure": "Full sets, imports present",
+        "baseline": "Primitive coverage",
+        "baseline_value": 1000,
+        "candidate": "Product variant",
+        "candidate_value": 921,
+        "unit": "tasks",
+        "better": "higher"
+      }
+    ]
+  },
+  {
+    "id": "04",
+    "headline": "−58.40%",
+    "metric": "decode time",
+    "title": "C40 decoded a billion bytes in 100.42 seconds",
+    "category": "Compression",
+    "observation": "On a billion bytes of enwik9, C40 Quad decoded in 100.42 s versus 241.38 s for Window, with byte-exact recovery. Gross CPU and GPU energy per round trip fell from 37.31 to 17.44 kJ.",
+    "limits": "One full run on a shared host. Quad used four workers and changed format. The package grew 0.50%. Zstd decoded in 2.35 s and had a smaller package.",
+    "calculation": "1 − candidate ÷ reference",
+    "method": "reduction",
+    "full_runs": [
+      {
+        "model": "Quad",
+        "workers": 4,
+        "n": 1000000000,
+        "package": 282124426,
+        "e": 102.91287912699772,
+        "d": 100.42332025899668,
+        "s": 194.64792039999884,
+        "cpu_J": 13545.33471,
+        "board_J": 3890.764,
+        "both_J": 17436.09871,
+        "sha256_pass": true
+      },
+      {
+        "model": "Zstd",
+        "workers": 1,
+        "n": 1000000000,
+        "package": 272769802,
+        "e": 27.431789310998283,
+        "d": 2.3505851779991644,
+        "s": 28.63232340000104,
+        "cpu_J": 2008.8064500012,
+        "board_J": 576.375,
+        "both_J": 2585.1814500011997,
+        "sha256_pass": true
+      },
+      {
+        "model": "Window",
+        "workers": 1,
+        "n": 1000000000,
+        "package": 280730744,
+        "e": 209.85186692800198,
+        "d": 241.38441894399875,
+        "s": 431.79170349999913,
+        "cpu_J": 28281.218265,
+        "board_J": 9033.005,
+        "both_J": 37314.223265,
+        "sha256_pass": true
+      }
+    ],
+    "measurements": [
+      {
+        "record": "M014",
+        "date": "2027-01-01",
+        "measure": "Decode time",
+        "baseline": "Window",
+        "baseline_value": 241.38441894399875,
+        "candidate": "Quad",
+        "candidate_value": 100.42332025899668,
+        "unit": "s",
+        "better": "lower"
+      },
+      {
+        "record": "M015",
+        "date": "2027-01-01",
+        "measure": "Total package",
+        "baseline": "Window",
+        "baseline_value": 280730744,
+        "candidate": "Quad",
+        "candidate_value": 282124426,
+        "unit": "bytes",
+        "better": "lower"
+      },
+      {
+        "record": "M016",
+        "date": "2027-01-01",
+        "measure": "Round trip, CPU + board",
+        "baseline": "Window",
+        "baseline_value": 37314.223265,
+        "candidate": "Quad",
+        "candidate_value": 17436.09871,
+        "unit": "J",
+        "better": "lower"
+      },
+      {
+        "record": "M017",
+        "date": "2027-01-01",
+        "measure": "Decode time",
+        "baseline": "Window",
+        "baseline_value": 241.38441894399875,
+        "candidate": "Zstd",
+        "candidate_value": 2.3505851779991644,
+        "unit": "s",
+        "better": "lower"
+      },
+      {
+        "record": "M018",
+        "date": "2027-01-01",
+        "measure": "Total package",
+        "baseline": "Window",
+        "baseline_value": 280730744,
+        "candidate": "Zstd",
+        "candidate_value": 272769802,
+        "unit": "bytes",
+        "better": "lower"
+      }
+    ]
+  },
+  {
+    "id": "05",
+    "headline": "82.50%",
+    "metric": "exact micro F1",
+    "title": "Finding sensitive spans on synthetic Nemotron-PII text",
+    "category": "AI & skills",
+    "observation": "SHIELD raised exact micro F1 from 42.81% to 82.50% by adding context to token features. Entirely correct rows rose from 903 to 33,942 of 100,000.",
+    "limits": "850,340 labelled spans. Inference rose from 77.81 to 359.96 s. There were still 47,638 rows with residual exposure, which rules out relying on this alone for redaction.",
+    "calculation": "exact span score in percent",
+    "method": "percent",
+    "measurements": [
+      {
+        "record": "M019",
+        "date": "2026-12-17",
+        "measure": "Exact micro F1",
+        "baseline": "SHIELD / token features",
+        "baseline_value": 42.810180559745824,
+        "candidate": "SHIELD / token features + context",
+        "candidate_value": 82.49866585565992,
+        "unit": "percent",
+        "better": "higher"
+      },
+      {
+        "record": "M020",
+        "date": "2026-12-17",
+        "measure": "Entirely correct",
+        "baseline": "SHIELD / token features",
+        "baseline_value": 903,
+        "candidate": "SHIELD / token features + context",
+        "candidate_value": 33942,
+        "unit": "rows",
+        "better": "higher"
+      },
+      {
+        "record": "M021",
+        "date": "2026-12-17",
+        "measure": "Residual exposure",
+        "baseline": "SHIELD / token features",
+        "baseline_value": 85779,
+        "candidate": "SHIELD / token features + context",
+        "candidate_value": 47638,
+        "unit": "rows",
+        "better": "lower"
+      },
+      {
+        "record": "M022",
+        "date": "2026-12-17",
+        "measure": "Inference time",
+        "baseline": "SHIELD / token features",
+        "baseline_value": 77.8071815000003,
+        "candidate": "SHIELD / token features + context",
+        "candidate_value": 359.95558040000105,
+        "unit": "s",
+        "better": "lower"
+      }
+    ]
+  },
+  {
+    "id": "06",
+    "headline": "440/470",
+    "metric": "all evidence found",
+    "title": "Retrieving every required memory session",
+    "category": "AI & skills",
+    "observation": "Paper found all evidence sessions within the first five results on 440 LongMemEval-S questions. Session BM25 got 391 and expanded BM25 got 423.",
+    "limits": "Three identical replays used frozen Haiku facts and rewrites. The denominator excludes 30 abstentions. Answer accuracy remains untested.",
+    "calculation": "candidate count ÷ test set size",
+    "method": "count",
+    "total": 470,
+    "measurements": [
+      {
+        "record": "M023",
+        "date": "2026-12-18",
+        "measure": "All sessions at 5",
+        "baseline": "Session BM25",
+        "baseline_value": 391,
+        "candidate": "Combined expanded search",
+        "candidate_value": 440,
+        "unit": "questions",
+        "better": "higher"
+      },
+      {
+        "record": "M024",
+        "date": "2026-12-18",
+        "measure": "All sessions at 5",
+        "baseline": "Session BM25",
+        "baseline_value": 391,
+        "candidate": "Expanded BM25",
+        "candidate_value": 423,
+        "unit": "questions",
+        "better": "higher"
+      },
+      {
+        "record": "M025",
+        "date": "2026-12-18",
+        "measure": "All sessions at 5",
+        "baseline": "Session BM25",
+        "baseline_value": 391,
+        "candidate": "Expanded Paper",
+        "candidate_value": 421,
+        "unit": "questions",
+        "better": "higher"
+      }
+    ]
+  },
+  {
+    "id": "07",
+    "headline": "7.39∶1",
+    "metric": "compression ratio",
+    "title": "One billion Wikipedia bytes restored exactly",
+    "category": "Compression",
+    "observation": "LT33 stored enwik9 in 135,407,770 bytes including its source ZIP. That beat LN32 by 77,453 bytes.",
+    "limits": "Internal size record for this series. Half resets cost 113,458,041 bytes against LN32 despite winning on short samples. Delayed and disabled resets lost too.",
+    "calculation": "1,000,000,000 input bytes ÷ total package bytes",
+    "method": "compression",
+    "input_bytes": 1000000000,
+    "measurements": [
+      {
+        "record": "M026",
+        "date": "2026-12-31",
+        "measure": "Full package",
+        "baseline": "LN32 / two-window hard",
+        "baseline_value": 135485223,
+        "candidate": "LT33",
+        "candidate_value": 135407770,
+        "unit": "bytes",
+        "better": "lower"
+      },
+      {
+        "record": "M027",
+        "date": "2026-12-31",
+        "measure": "Full package, half reset",
+        "baseline": "LN32 / two-window hard",
+        "baseline_value": 135485223,
+        "candidate": "HD33",
+        "candidate_value": 248943264,
+        "unit": "bytes",
+        "better": "lower"
+      },
+      {
+        "record": "M028",
+        "date": "2026-12-31",
+        "measure": "Full package, resets disabled",
+        "baseline": "LN32 / two-window hard",
+        "baseline_value": 135485223,
+        "candidate": "NR33",
+        "candidate_value": 238626221,
+        "unit": "bytes",
+        "better": "lower"
+      },
+      {
+        "record": "M029",
+        "date": "2026-12-31",
+        "measure": "Full package, delayed reset",
+        "baseline": "LN32 / two-window hard",
+        "baseline_value": 135485223,
+        "candidate": "LN33",
+        "candidate_value": 135522952,
+        "unit": "bytes",
+        "better": "lower"
+      }
+    ]
+  },
+  {
+    "id": "08",
+    "headline": "8.21×",
+    "metric": "speedup",
+    "title": "Exact top ten on DEEP vectors",
+    "category": "Search",
+    "observation": "A low-precision cutoff followed by FP64 refinement took 54.62 ms against Faiss FP32 at 448.30 ms for 10,000 queries on the first million DEEP rows.",
+    "limits": "16 host timings per route, with transfers and permutations. All top tens matched the certified answers. On DBpedia this approach lost, 85.05 versus 47.98 ms.",
+    "calculation": "reference time ÷ candidate time",
+    "method": "time_ratio",
+    "measurements": [
+      {
+        "record": "M030",
+        "date": "2026-12-30",
+        "measure": "DEEP batch, run A",
+        "baseline": "Faiss FP32 FlatL2",
+        "baseline_value": 448.30245,
+        "candidate": "INT8 cutoff + FP64 refinement",
+        "candidate_value": 54.6236,
+        "unit": "ms",
+        "better": "lower"
+      },
+      {
+        "record": "M031",
+        "date": "2026-12-30",
+        "measure": "DEEP batch, run B",
+        "baseline": "Faiss FP32 FlatL2",
+        "baseline_value": 459.38635,
+        "candidate": "INT8 cutoff + FP64 refinement",
+        "candidate_value": 55.7692,
+        "unit": "ms",
+        "better": "lower"
+      },
+      {
+        "record": "M032",
+        "date": "2026-12-30",
+        "measure": "DBpedia, 2,048 queries",
+        "baseline": "Faiss FP32 FlatL2",
+        "baseline_value": 47.9792,
+        "candidate": "INT8 cutoff + FP64 refinement",
+        "candidate_value": 85.0488,
+        "unit": "ms",
+        "better": "lower"
+      }
+    ]
+  },
+  {
+    "id": "09",
+    "headline": "−41.44%",
+    "metric": "time to checked model",
+    "title": "A checked SAT solution in 1.12 seconds",
+    "category": "Maths & simulation",
+    "observation": "SOLVER cut the median time from 1.917 s for EDA-Kissat-v2 to 1.122 s on the cubes 91 case. CPU energy fell from 166.55 J to 87.96 J.",
+    "limits": "Six runs per route include preparation and full model checking. This was one known satisfiable instance.",
+    "calculation": "1 − candidate ÷ reference",
+    "method": "reduction",
+    "measurements": [
+      {
+        "record": "M033",
+        "date": "2026-12-17",
+        "measure": "Time to checked model",
+        "baseline": "EDA-Kissat-v2",
+        "baseline_value": 1.9169641464977758,
+        "candidate": "SOLVER 8-bit + EDA-v2",
+        "candidate_value": 1.1224838124999224,
+        "unit": "s",
+        "better": "lower"
+      },
+      {
+        "record": "M034",
+        "date": "2026-12-17",
+        "measure": "CPU package",
+        "baseline": "EDA-Kissat-v2",
+        "baseline_value": 166.5479000004,
+        "candidate": "SOLVER 8-bit + EDA-v2",
+        "candidate_value": 87.9551499996,
+        "unit": "J",
+        "better": "lower"
+      }
+    ]
+  },
+  {
+    "id": "10",
+    "headline": "256/256",
+    "metric": "completed",
+    "title": "A 49-parameter pilot cleared every unseen course",
+    "category": "Maths & simulation",
+    "observation": "A learned pilot matched its teacher on 256 seeded eight-gate courses. A no-flap rule completed zero. WebAssembly also cleared all 94 built-in courses.",
+    "limits": "Simulation only. Training used 144 separate courses and 116,679 observations.",
+    "calculation": "candidate count ÷ test set size",
+    "method": "count",
+    "total": 256,
+    "measurements": [
+      {
+        "record": "M035",
+        "date": "2026-12-14",
+        "measure": "Completed courses",
+        "baseline": "Reference pilot",
+        "baseline_value": 256,
+        "candidate": "49-parameter learned pilot",
+        "candidate_value": 256,
+        "unit": "courses",
+        "better": "higher"
+      }
+    ]
+  },
+  {
+    "id": "11",
+    "headline": "9.15×",
+    "metric": "speedup",
+    "title": "Finding 219,887 twin prime pairs",
+    "category": "Maths & simulation",
+    "observation": "Across 984 held-out windows, adaptive selection took 7.16 ms versus 65.52 ms for the archive iterator and 67.12 ms for the primesieve route.",
+    "limits": "Nine interleaved repeats, summing sequence medians. The strongest earlier internal route was already at 7.47 ms, leaving about 4% improvement.",
+    "calculation": "reference time ÷ candidate time",
+    "method": "time_ratio",
+    "measurements": [
+      {
+        "record": "M036",
+        "date": "2027-01-01",
+        "measure": "Holdout time",
+        "baseline": "archive-iterator",
+        "baseline_value": 65.51750000000001,
+        "candidate": "adaptive",
+        "candidate_value": 7.163600000000001,
+        "unit": "ms",
+        "better": "lower"
+      },
+      {
+        "record": "M037",
+        "date": "2027-01-01",
+        "measure": "Holdout time",
+        "baseline": "archive-iterator",
+        "baseline_value": 65.51750000000001,
+        "candidate": "legacy-p251",
+        "candidate_value": 7.466800000000001,
+        "unit": "ms",
+        "better": "lower"
+      },
+      {
+        "record": "M038",
+        "date": "2027-01-01",
+        "measure": "Holdout time",
+        "baseline": "archive-iterator",
+        "baseline_value": 65.51750000000001,
+        "candidate": "Original",
+        "candidate_value": 7.601299999999998,
+        "unit": "ms",
+        "better": "lower"
+      },
+      {
+        "record": "M039",
+        "date": "2027-01-01",
+        "measure": "Holdout time",
+        "baseline": "archive-iterator",
+        "baseline_value": 65.51750000000001,
+        "candidate": "primesieve",
+        "candidate_value": 67.11680000000001,
+        "unit": "ms",
+        "better": "lower"
+      }
+    ]
+  },
+  {
+    "id": "12",
+    "headline": "−93.08%",
+    "metric": "prompt tokens",
+    "title": "A smaller reading budget for a local 2B model",
+    "category": "AI & skills",
+    "observation": "On 100 AA-LCR questions, retrieval reduced prompt tokens from 10,657,756 to 736,998. Time fell from 969 s to 295 s and accepted answers rose from 8 to 15.",
+    "limits": "Same 640-token output limit. A local judge accepted only 15 answers and 31 outputs hit the limit. This is primarily a cost result.",
+    "calculation": "1 − candidate ÷ reference",
+    "method": "reduction",
+    "measurements": [
+      {
+        "record": "M040",
+        "date": "2026-12-18",
+        "measure": "Prompt tokens",
+        "baseline": "2B / full text / 640",
+        "baseline_value": 10657756,
+        "candidate": "2B / search / 640",
+        "candidate_value": 736998,
+        "unit": "tokens",
+        "better": "lower"
+      },
+      {
+        "record": "M041",
+        "date": "2026-12-18",
+        "measure": "Full credit",
+        "baseline": "2B / full text / 640",
+        "baseline_value": 8,
+        "candidate": "2B / search / 640",
+        "candidate_value": 15,
+        "unit": "answers",
+        "better": "higher"
+      },
+      {
+        "record": "M042",
+        "date": "2026-12-18",
+        "measure": "Total time",
+        "baseline": "2B / full text / 640",
+        "baseline_value": 968.9364739000011,
+        "candidate": "2B / search / 640",
+        "candidate_value": 294.7880745000002,
+        "unit": "s",
+        "better": "lower"
+      },
+      {
+        "record": "M043",
+        "date": "2026-12-18",
+        "measure": "Output limit reached",
+        "baseline": "2B / full text / 640",
+        "baseline_value": 29,
+        "candidate": "2B / search / 640",
+        "candidate_value": 31,
+        "unit": "answers",
+        "better": "lower"
+      },
+      {
+        "record": "M044",
+        "date": "2026-12-18",
+        "measure": "CPU package",
+        "baseline": "2B / full text / 640",
+        "baseline_value": 52204.8101099976,
+        "candidate": "2B / search / 640",
+        "candidate_value": 15733.1662499988,
+        "unit": "J",
+        "better": "lower"
+      },
+      {
+        "record": "M045",
+        "date": "2026-12-18",
+        "measure": "GPU board",
+        "baseline": "2B / full text / 640",
+        "baseline_value": 138794.371,
+        "candidate": "2B / search / 640",
+        "candidate_value": 41899.974,
+        "unit": "J",
+        "better": "lower"
+      }
+    ]
+  },
+  {
+    "id": "13",
+    "headline": "41.67×",
+    "metric": "speedup",
+    "title": "Reading 24 ranges from compressed Silesia files",
+    "category": "Compression",
+    "observation": "A 256 KiB block index served 24 checked 64 KiB reads in 0.566 ms versus 23.594 ms for per-file Zstd 3. Sharing exact blocks got to 0.446 ms.",
+    "limits": "Warm parsed archives, 12 repetitions per window, no decoded block cache. Building and parsing were outside this measurement.",
+    "calculation": "reference time ÷ candidate time",
+    "method": "time_ratio",
+    "measurements": [
+      {
+        "record": "M046",
+        "date": "2027-01-01",
+        "measure": "Range reads",
+        "baseline": "Per-file Zstd 3",
+        "baseline_value": 0.023594223958348773,
+        "candidate": "256 KiB indexed control",
+        "candidate_value": 0.000566281597230045,
+        "unit": "s/work",
+        "better": "lower"
+      },
+      {
+        "record": "M047",
+        "date": "2027-01-01",
+        "measure": "Range reads",
+        "baseline": "Per-file Zstd 3",
+        "baseline_value": 0.023594223958348773,
+        "candidate": "Share exact blocks",
+        "candidate_value": 0.00044596111112898344,
+        "unit": "s/work",
+        "better": "lower"
+      },
+      {
+        "record": "M048",
+        "date": "2027-01-01",
+        "measure": "Range reads",
+        "baseline": "256 KiB indexed control",
+        "baseline_value": 0.000566281597230045,
+        "candidate": "Share exact blocks",
+        "candidate_value": 0.00044596111112898344,
+        "unit": "s/work",
+        "better": "lower"
+      }
+    ]
+  },
+  {
+    "id": "14",
+    "headline": "8.82×",
+    "metric": "speedup",
+    "title": "Eliminating duplicate layout work",
+    "category": "Systems",
+    "observation": "Air checked whether geometry changed before repeating layout. A burst went from 968 to 110 ms, and CPU plus board energy from 94.83 to 10.43 J.",
+    "limits": "Five paired runs of duplicate geometry events. Pages with genuinely changing layouts still need work.",
+    "calculation": "reference time ÷ candidate time",
+    "method": "time_ratio",
+    "measurements": [
+      {
+        "record": "M049",
+        "date": "2027-01-01",
+        "measure": "Layout burst",
+        "baseline": "Original Air",
+        "baseline_value": 0.968201700001373,
+        "candidate": "Geometry guard",
+        "candidate_value": 0.10978780000004917,
+        "unit": "s",
+        "better": "lower"
+      },
+      {
+        "record": "M050",
+        "date": "2027-01-01",
+        "measure": "CPU + board",
+        "baseline": "Original Air",
+        "baseline_value": 94.8251549976,
+        "candidate": "Geometry guard",
+        "candidate_value": 10.43038,
+        "unit": "J",
+        "better": "lower"
+      },
+      {
+        "record": "M051",
+        "date": "2027-01-01",
+        "measure": "Shell size",
+        "baseline": "Original Air",
+        "baseline_value": 203264,
+        "candidate": "Geometry guard",
+        "candidate_value": 203264,
+        "unit": "B",
+        "better": "lower"
+      }
+    ]
+  },
+  {
+    "id": "15",
+    "headline": "−99.57%",
+    "metric": "peak decoder RSS",
+    "title": "A billion-byte decode with 5.29 MiB peak RSS",
+    "category": "Compression",
+    "observation": "C39 lowered peak resident memory from 1,255,572 KiB to 5,416 KiB while decoding an existing Bare archive exactly.",
+    "limits": "One decode of an existing archive. Only decoder process memory is measured. Forecast data from this session is excluded.",
+    "calculation": "1 − candidate ÷ reference",
+    "method": "reduction",
+    "measurements": [
+      {
+        "record": "M052",
+        "date": "2027-01-01",
+        "measure": "Peak decoder RSS",
+        "baseline": "Original",
+        "baseline_value": 1255572,
+        "candidate": "Window",
+        "candidate_value": 5416,
+        "unit": "KiB",
+        "better": "lower"
+      }
+    ]
+  },
+  {
+    "id": "16",
+    "headline": "7.01×",
+    "metric": "speedup",
+    "title": "Reversible BF16 field transforms",
+    "category": "Compute",
+    "observation": "A compiled splitter and rejoiner took 46.44 ms per pass versus 325.59 ms for NumPy on 17 Gemma 4 31B ranges.",
+    "limits": "Checked all 65,536 bit patterns and 67,092,480 sample bytes. The timing covers the transform only. Model inference was outside the test.",
+    "calculation": "reference time ÷ candidate time",
+    "method": "time_ratio",
+    "measurements": [
+      {
+        "record": "M053",
+        "date": "2026-12-16",
+        "measure": "Time per pass",
+        "baseline": "NumPy field transform",
+        "baseline_value": 0.3255892999986827,
+        "candidate": "Compiled Primitive field transform",
+        "candidate_value": 0.04644479999959003,
+        "unit": "seconds",
+        "better": "lower"
+      }
+    ]
+  },
+  {
+    "id": "17",
+    "headline": "98.00%",
+    "metric": "Recall@10",
+    "title": "Retrieving calculation skills on MedCalc-Bench",
+    "category": "AI & skills",
+    "observation": "Across 1,100 requests Primitive reached 98% Recall@10 versus 69.18% for BM25. Overall SRA recall was 75.53% versus 59.33%.",
+    "limits": "Same six-domain study as 03. LogicBench and CHAMP both regressed. The test scores skill selection only and establishes no clinical accuracy.",
+    "calculation": "candidate fraction × 100",
+    "method": "score",
+    "measurements": [
+      {
+        "record": "M054",
+        "date": "2027-01-01",
+        "measure": "MedCalc Recall@10",
+        "baseline": "BM25",
+        "baseline_value": 0.6918181818181818,
+        "candidate": "Primitive coverage",
+        "candidate_value": 0.98,
+        "unit": "ratio",
+        "better": "higher"
+      },
+      {
+        "record": "M055",
+        "date": "2027-01-01",
+        "measure": "SRA overall Recall@10",
+        "baseline": "BM25",
+        "baseline_value": 0.593253086419753,
+        "candidate": "Primitive coverage",
+        "candidate_value": 0.7553179012345679,
+        "unit": "ratio",
+        "better": "higher"
+      },
+      {
+        "record": "M056",
+        "date": "2027-01-01",
+        "measure": "LogicBench Recall@10",
+        "baseline": "BM25",
+        "baseline_value": 0.3605263157894737,
+        "candidate": "Primitive coverage",
+        "candidate_value": 0.29342105263157897,
+        "unit": "ratio",
+        "better": "higher"
+      },
+      {
+        "record": "M057",
+        "date": "2027-01-01",
+        "measure": "CHAMP Recall@10",
+        "baseline": "BM25",
+        "baseline_value": 0.3609865470852018,
+        "candidate": "Primitive coverage",
+        "candidate_value": 0.35575485799701045,
+        "unit": "ratio",
+        "better": "higher"
+      }
+    ]
+  },
+  {
+    "id": "18",
+    "headline": "2,412.05×",
+    "metric": "speedup",
+    "title": "Selecting four Catalan ordinals per batch",
+    "category": "Maths & simulation",
+    "observation": "Direct selection took 0.0444 ms per batch versus 107.095 ms for independent rank bisection. Motzkin selection showed a similar result.",
+    "limits": "Four giant ordinals per batch and five alternating repeats with exact outputs. This very large multiplier applies to one specialised operation.",
+    "calculation": "reference time ÷ candidate time",
+    "method": "time_ratio",
+    "measurements": [
+      {
+        "record": "M058",
+        "date": "2026-12-14",
+        "measure": "Catalan",
+        "baseline": "Independent rank-bisection",
+        "baseline_value": 107.09499998483807,
+        "candidate": "Direct select",
+        "candidate_value": 0.04439998883754015,
+        "unit": "ms/batch",
+        "better": "lower"
+      },
+      {
+        "record": "M059",
+        "date": "2026-12-14",
+        "measure": "Motzkin",
+        "baseline": "Independent rank-bisection",
+        "baseline_value": 106.7890000413172,
+        "candidate": "Direct select",
+        "candidate_value": 0.045599997974932194,
+        "unit": "ms/batch",
+        "better": "lower"
+      }
+    ]
+  },
+  {
+    "id": "19",
+    "headline": "−84.79%",
+    "metric": "p95 latency",
+    "title": "Selecting a browser by capability",
+    "category": "Systems",
+    "observation": "On a 240-request mixed replay, capability checks reduced Air Gearbox p95 latency from 3,080 to 468 ms. Fixed Shell took 1,242 ms.",
+    "limits": "Local replay includes probing and recovery. The older policy also lost badly on another mixed trace. This result depends on the workload mix.",
+    "calculation": "1 − candidate ÷ reference",
+    "method": "reduction",
+    "measurements": [
+      {
+        "record": "M060",
+        "date": "2027-01-01",
+        "measure": "Mixed replay p95",
+        "baseline": "Current Gearbox",
+        "baseline_value": 3079.6799000017927,
+        "candidate": "Capability-aware Gearbox",
+        "candidate_value": 468.29349999461556,
+        "unit": "ms",
+        "better": "lower"
+      },
+      {
+        "record": "M061",
+        "date": "2027-01-01",
+        "measure": "Mixed replay p95",
+        "baseline": "Fixed Headless Shell",
+        "baseline_value": 1242.002799997863,
+        "candidate": "Current Gearbox",
+        "candidate_value": 3079.6799000017927,
+        "unit": "ms",
+        "better": "lower"
+      },
+      {
+        "record": "M062",
+        "date": "2027-01-01",
+        "measure": "CPU + board per pass",
+        "baseline": "Fixed Headless Shell",
+        "baseline_value": 16.221715645853333,
+        "candidate": "Current Gearbox",
+        "candidate_value": 22.968765041691665,
+        "unit": "J",
+        "better": "lower"
+      },
+      {
+        "record": "M063",
+        "date": "2027-01-01",
+        "measure": "CPU + board per pass",
+        "baseline": "Current Gearbox",
+        "baseline_value": 22.968765041691665,
+        "candidate": "Capability-aware Gearbox",
+        "candidate_value": 5.465798395818334,
+        "unit": "J",
+        "better": "lower"
+      },
+      {
+        "record": "M064",
+        "date": "2027-01-01",
+        "measure": "Separate mixed queue p95",
+        "baseline": "Fixed Headless Shell",
+        "baseline_value": 153.3661000066786,
+        "candidate": "Gearbox",
+        "candidate_value": 3053.580599997076,
+        "unit": "ms",
+        "better": "lower"
+      }
+    ]
+  },
+  {
+    "id": "20",
+    "headline": "2.23×",
+    "metric": "speedup",
+    "title": "A million checked lookups across 200 million book keys",
+    "category": "Search",
+    "observation": "The Primitive 20-bit prefix index took 262 ns per lookup versus 586 ns for binary search on SOSD Books200M. Every answer matched the fixture.",
+    "limits": "RadixSpline won the same test at 191 ns. All routes used a common contiguous key array. Energy is unknown.",
+    "calculation": "reference time ÷ candidate time",
+    "method": "time_ratio",
+    "measurements": [
+      {
+        "record": "M065",
+        "date": "2026-12-16",
+        "measure": "Lookup time",
+        "baseline": "Full-array binary search",
+        "baseline_value": 585.815266,
+        "candidate": "Primitive prefix 20-bit",
+        "candidate_value": 262.176492,
+        "unit": "ns/lookup",
+        "better": "lower"
+      },
+      {
+        "record": "M066",
+        "date": "2026-12-16",
+        "measure": "Lookup time",
+        "baseline": "Full-array binary search",
+        "baseline_value": 585.815266,
+        "candidate": "RadixSpline 18-bit, max error 32",
+        "candidate_value": 190.817644,
+        "unit": "ns/lookup",
+        "better": "lower"
+      },
+      {
+        "record": "M067",
+        "date": "2026-12-16",
+        "measure": "Lookup time",
+        "baseline": "Full-array binary search",
+        "baseline_value": 585.815266,
+        "candidate": "SOSD RadixBinarySearch 20-bit",
+        "candidate_value": 265.529141,
+        "unit": "ns/lookup",
+        "better": "lower"
+      }
+    ]
+  },
+  {
+    "id": "21",
+    "headline": "−61.05%",
+    "metric": "round-trip time",
+    "title": "Skipping unnecessary attention in a byte model",
+    "category": "Compression",
+    "observation": "Cascade36 Lazy cut the median round trip from 1.578 to 0.615 s against Eager. Both produced a 346,193-byte archive and CPU energy fell from 94.89 to 34.40 J.",
+    "limits": "Three shuffled runs on a held-out 1 MiB slice. Plain was still faster at 0.559 s and two bytes smaller after including the decoder.",
+    "calculation": "1 − candidate ÷ reference",
+    "method": "reduction",
+    "measurements": [
+      {
+        "record": "M068",
+        "date": "2027-01-01",
+        "measure": "Round trip",
+        "baseline": "Eager",
+        "baseline_value": 1.5784608000030858,
+        "candidate": "Lazy",
+        "candidate_value": 0.6148482000062359,
+        "unit": "s",
+        "better": "lower"
+      },
+      {
+        "record": "M069",
+        "date": "2027-01-01",
+        "measure": "Archive size",
+        "baseline": "Eager",
+        "baseline_value": 346193,
+        "candidate": "Lazy",
+        "candidate_value": 346193,
+        "unit": "bytes",
+        "better": "lower"
+      },
+      {
+        "record": "M070",
+        "date": "2027-01-01",
+        "measure": "CPU per round trip",
+        "baseline": "Eager",
+        "baseline_value": 94.88844,
+        "candidate": "Lazy",
+        "candidate_value": 34.3975200012,
+        "unit": "J",
+        "better": "lower"
+      },
+      {
+        "record": "M071",
+        "date": "2027-01-01",
+        "measure": "Archive with decoder",
+        "baseline": "Plain",
+        "baseline_value": 359196,
+        "candidate": "Lazy",
+        "candidate_value": 359198,
+        "unit": "bytes",
+        "better": "lower"
+      },
+      {
+        "record": "M072",
+        "date": "2027-01-01",
+        "measure": "Round trip",
+        "baseline": "Plain",
+        "baseline_value": 0.5594051000007312,
+        "candidate": "Lazy",
+        "candidate_value": 0.6148482000062359,
+        "unit": "s",
+        "better": "lower"
+      }
+    ]
+  },
+  {
+    "id": "22",
+    "headline": "89.84%",
+    "metric": "mean recall",
+    "title": "Retrieving complete tool sets on 160 tasks",
+    "category": "AI & skills",
+    "observation": "ToolRank returned every required skill on 122 coding tasks versus 71 for import-aware ElasticRoot. Mean recall rose from 68.32% to 89.84%.",
+    "limits": "A sample from the coding study. Quality was costly. Against ElasticRoot the Primitive batch took 7.52 s versus 84 ms.",
+    "calculation": "candidate fraction × 100",
+    "method": "score",
+    "measurements": [
+      {
+        "record": "M073",
+        "date": "2027-01-01",
+        "measure": "Mean recall",
+        "baseline": "ElasticRoot",
+        "baseline_value": 0.6832291666666667,
+        "candidate": "Primitive",
+        "candidate_value": 0.8984375,
+        "unit": "ratio",
+        "better": "higher"
+      },
+      {
+        "record": "M074",
+        "date": "2027-01-01",
+        "measure": "Complete sets",
+        "baseline": "ElasticRoot",
+        "baseline_value": 71,
+        "candidate": "Primitive",
+        "candidate_value": 122,
+        "unit": "tasks",
+        "better": "higher"
+      },
+      {
+        "record": "M075",
+        "date": "2027-01-01",
+        "measure": "Batch time",
+        "baseline": "ElasticRoot",
+        "baseline_value": 83.57850000174949,
+        "candidate": "Primitive",
+        "candidate_value": 7522.207299996808,
+        "unit": "ms",
+        "better": "lower"
+      },
+      {
+        "record": "M076",
+        "date": "2027-01-01",
+        "measure": "Complete sets",
+        "baseline": "Elasticsearch",
+        "baseline_value": 1,
+        "candidate": "Primitive",
+        "candidate_value": 122,
+        "unit": "tasks",
+        "better": "higher"
+      }
+    ]
+  },
+  {
+    "id": "23",
+    "headline": "−13.07%",
+    "metric": "package size",
+    "title": "A reversible language transform for Wikipedia",
+    "category": "Compression",
+    "observation": "Ranking words and encoding spaces implicitly reduced a 100 MB enwik8 package from 31,427,613 to 27,318,626 bytes against raw Zstd with decoder costs included.",
+    "limits": "Spelling corrections were counted. A matched round trip rose from 2.37 to 3.48 s and consumed more CPU energy. Trit packing made the package larger.",
+    "calculation": "1 − candidate ÷ reference",
+    "method": "reduction",
+    "measurements": [
+      {
+        "record": "M077",
+        "date": "2027-01-01",
+        "measure": "Package size",
+        "baseline": "Zstd identity B",
+        "baseline_value": 31427613,
+        "candidate": "Implicit spaces",
+        "candidate_value": 27318626,
+        "unit": "bytes",
+        "better": "lower"
+      },
+      {
+        "record": "M078",
+        "date": "2027-01-01",
+        "measure": "Repeat A",
+        "baseline": "Zstd identity B",
+        "baseline_value": 31427613,
+        "candidate": "Implicit spaces",
+        "candidate_value": 27318626,
+        "unit": "bytes",
+        "better": "lower"
+      },
+      {
+        "record": "M079",
+        "date": "2027-01-01",
+        "measure": "Repeat B",
+        "baseline": "Zstd identity B",
+        "baseline_value": 31427613,
+        "candidate": "Implicit spaces",
+        "candidate_value": 27318626,
+        "unit": "bytes",
+        "better": "lower"
+      },
+      {
+        "record": "M080",
+        "date": "2027-01-01",
+        "measure": "Separate trit comparison",
+        "baseline": "Zstd identity A",
+        "baseline_value": 31425827,
+        "candidate": "Trit packing",
+        "candidate_value": 41557792,
+        "unit": "bytes",
+        "better": "lower"
+      },
+      {
+        "record": "M081",
+        "date": "2027-01-01",
+        "measure": "Round trip",
+        "baseline": "Zstd identity B",
+        "baseline_value": 2.3715593999986595,
+        "candidate": "Implicit spaces",
+        "candidate_value": 3.4770412999969267,
+        "unit": "s",
+        "better": "lower"
+      },
+      {
+        "record": "M082",
+        "date": "2027-01-01",
+        "measure": "CPU per round trip",
+        "baseline": "Zstd identity B",
+        "baseline_value": 149.8818750012,
+        "candidate": "Implicit spaces",
+        "candidate_value": 199.1206049976,
+        "unit": "J",
+        "better": "lower"
+      }
+    ]
+  },
+  {
+    "id": "24",
+    "headline": "2.39×",
+    "metric": "speedup",
+    "title": "Selective filename queries over HTTP",
+    "category": "Search",
+    "observation": "FileMatch answered a warm 104-request batch in 11.13 ms versus 26.63 ms on Elasticsearch. Matching checked counts and the first ten IDs.",
+    "limits": "Frequent terms reversed the result. FileMatch took 24.06 ms versus 11.14 ms. Setup and indexing were excluded.",
+    "calculation": "reference time ÷ candidate time",
+    "method": "time_ratio",
+    "measurements": [
+      {
+        "record": "M083",
+        "date": "2027-01-01",
+        "measure": "Selective batch",
+        "baseline": "Elasticsearch",
+        "baseline_value": 26.63018666668601,
+        "candidate": "Primitive",
+        "candidate_value": 11.127710000194687,
+        "unit": "ms",
+        "better": "lower"
+      },
+      {
+        "record": "M084",
+        "date": "2027-01-01",
+        "measure": "CPU per selective request",
+        "baseline": "Elasticsearch",
+        "baseline_value": 16.95364903846154,
+        "candidate": "Primitive",
+        "candidate_value": 6.891576923076922,
+        "unit": "mJ",
+        "better": "lower"
+      },
+      {
+        "record": "M085",
+        "date": "2027-01-01",
+        "measure": "Frequent terms",
+        "baseline": "Elasticsearch",
+        "baseline_value": 11.136591666703074,
+        "candidate": "Primitive",
+        "candidate_value": 24.05559166678965,
+        "unit": "ms",
+        "better": "lower"
+      }
+    ]
+  },
+  {
+    "id": "25",
+    "headline": "−71.97%",
+    "metric": "build time",
+    "title": "Compiling 32 skill bundles",
+    "category": "AI & skills",
+    "observation": "Caching repeated goals reduced bundle build time from 18.45 to 5.17 s and CPU package energy from 998 to 319 J with matching output.",
+    "limits": "Eight repeated goals, median of three process windows. Fresh tasks may see less benefit.",
+    "calculation": "1 − candidate ÷ reference",
+    "method": "reduction",
+    "measurements": [
+      {
+        "record": "M086",
+        "date": "2027-01-01",
+        "measure": "Build time",
+        "baseline": "Original builder",
+        "baseline_value": 18.447616199999175,
+        "candidate": "Cached builder",
+        "candidate_value": 5.171049099997617,
+        "unit": "s",
+        "better": "lower"
+      },
+      {
+        "record": "M087",
+        "date": "2027-01-01",
+        "measure": "CPU package",
+        "baseline": "Original builder",
+        "baseline_value": 998.478315,
+        "candidate": "Cached builder",
+        "candidate_value": 318.51216,
+        "unit": "J",
+        "better": "lower"
+      }
+    ]
+  },
+  {
+    "id": "26",
+    "headline": "+33.51%",
+    "metric": "top-five hits",
+    "title": "Learning which skills to keep",
+    "category": "AI & skills",
+    "observation": "The 200-skill tournament kept 160 and replaced 40 per round. Recursive feedback scored 255 top-five hits against 191 for the frozen pool in 720 searches.",
+    "limits": "Two seeds on synthetic excerpts. BM25 on the learned pool scored 249 hits and narrowly won on reciprocal rank.",
+    "calculation": "sum of two candidate hit counts ÷ frozen hits − 1",
+    "method": "hit_gain",
+    "measurements": [
+      {
+        "record": "M088",
+        "date": "2027-01-01",
+        "measure": "Top five, seed A",
+        "baseline": "Frozen pool",
+        "baseline_value": 93,
+        "candidate": "Feedback",
+        "candidate_value": 130,
+        "unit": "hits",
+        "better": "higher"
+      },
+      {
+        "record": "M089",
+        "date": "2027-01-01",
+        "measure": "Top five, seed B",
+        "baseline": "Frozen pool",
+        "baseline_value": 98,
+        "candidate": "Feedback",
+        "candidate_value": 125,
+        "unit": "hits",
+        "better": "higher"
+      },
+      {
+        "record": "M090",
+        "date": "2027-01-01",
+        "measure": "Top five, seed A",
+        "baseline": "80/20 rotation",
+        "baseline_value": 120,
+        "candidate": "Feedback",
+        "candidate_value": 130,
+        "unit": "hits",
+        "better": "higher"
+      },
+      {
+        "record": "M091",
+        "date": "2027-01-01",
+        "measure": "Top five, seed A",
+        "baseline": "BM25 on learned pool",
+        "baseline_value": 125,
+        "candidate": "Feedback",
+        "candidate_value": 130,
+        "unit": "hits",
+        "better": "higher"
+      },
+      {
+        "record": "M092",
+        "date": "2027-01-01",
+        "measure": "Top five, seed B",
+        "baseline": "BM25 on learned pool",
+        "baseline_value": 124,
+        "candidate": "Feedback",
+        "candidate_value": 125,
+        "unit": "hits",
+        "better": "higher"
+      }
+    ]
+  },
+  {
+    "id": "27",
+    "headline": "−81.59%",
+    "metric": "parent lookup time",
+    "title": "Resolving 12,000 agent profiles",
+    "category": "AI & skills",
+    "observation": "Caching cut parent profile resolution from 1.195 to 0.220 s. Another 13,000 subprofile lookups dropped from 1.017 to 0.247 s.",
+    "limits": "Four parent profiles and 13 subprofiles. This measures repeated configuration lookups. There was no inference.",
+    "calculation": "1 − candidate ÷ reference",
+    "method": "reduction",
+    "measurements": [
+      {
+        "record": "M093",
+        "date": "2027-01-01",
+        "measure": "Parent time",
+        "baseline": "Original parent",
+        "baseline_value": 1.1949701000048663,
+        "candidate": "Cached parent",
+        "candidate_value": 0.21995649999735178,
+        "unit": "s",
+        "better": "lower"
+      },
+      {
+        "record": "M094",
+        "date": "2027-01-01",
+        "measure": "Subprofile time",
+        "baseline": "Original child",
+        "baseline_value": 1.0174482000002172,
+        "candidate": "Cached child",
+        "candidate_value": 0.24715950000245357,
+        "unit": "s",
+        "better": "lower"
+      },
+      {
+        "record": "M095",
+        "date": "2027-01-01",
+        "measure": "Parent CPU",
+        "baseline": "Original parent",
+        "baseline_value": 75.6535350024,
+        "candidate": "Cached parent",
+        "candidate_value": 11.4650249976,
+        "unit": "J",
+        "better": "lower"
+      },
+      {
+        "record": "M096",
+        "date": "2027-01-01",
+        "measure": "Subprofile CPU",
+        "baseline": "Original child",
+        "baseline_value": 56.99817,
+        "candidate": "Cached child",
+        "candidate_value": 15.2490299976,
+        "unit": "J",
+        "better": "lower"
+      }
+    ]
+  },
+  {
+    "id": "28",
+    "headline": "88.72%",
+    "metric": "nDCG@5",
+    "title": "Evolving a ranking policy",
+    "category": "AI & skills",
+    "observation": "SkillRetBench nDCG@5 rose from 58.08% for BM25 to 86.04% for fixed Primitive weights and 88.72% after five generations of ranking selection.",
+    "limits": "1,250 synthetic requests and 501 skills. This separate experiment evolved 200 ranking profiles. Performance on live work remains open.",
+    "calculation": "candidate fraction × 100",
+    "method": "score",
+    "measurements": [
+      {
+        "record": "M097",
+        "date": "2027-01-01",
+        "measure": "nDCG@5",
+        "baseline": "BM25",
+        "baseline_value": 0.5808312340204008,
+        "candidate": "Evolved weights",
+        "candidate_value": 0.8872040216207594,
+        "unit": "ratio",
+        "better": "higher"
+      },
+      {
+        "record": "M098",
+        "date": "2027-01-01",
+        "measure": "nDCG@5",
+        "baseline": "BM25",
+        "baseline_value": 0.5808312340204008,
+        "candidate": "Fixed weights",
+        "candidate_value": 0.8604002436075029,
+        "unit": "ratio",
+        "better": "higher"
+      }
+    ]
+  },
+  {
+    "id": "29",
+    "headline": "4.32×",
+    "metric": "speedup",
+    "title": "Atlas Engel with shared work on CPU and GPU",
+    "category": "Compute",
+    "observation": "With shared work on both sides the RTX 5060 took 4.69 ms versus 20.25 ms on the CPU. Every one of 8,388,608 output words was checked.",
+    "limits": "Median of seven warmed calls including transfers. Comparing just the binary versions gives 97.7×, but the shared CPU implementation is much stronger.",
+    "calculation": "reference time ÷ candidate time",
+    "method": "time_ratio",
+    "measurements": [
+      {
+        "record": "M099",
+        "date": "2026-12-29",
+        "measure": "Shared versions",
+        "baseline": "cpu_shared",
+        "baseline_value": 20.2478,
+        "candidate": "gpu_warp_shared",
+        "candidate_value": 4.69104,
+        "unit": "ms",
+        "better": "lower"
+      },
+      {
+        "record": "M100",
+        "date": "2026-12-29",
+        "measure": "Binary versions",
+        "baseline": "cpu_binary",
+        "baseline_value": 738.595,
+        "candidate": "gpu_binary",
+        "candidate_value": 7.55712,
+        "unit": "ms",
+        "better": "lower"
+      },
+      {
+        "record": "M101",
+        "date": "2026-12-29",
+        "measure": "Mixed versions",
+        "baseline": "cpu_mixed",
+        "baseline_value": 404.073,
+        "candidate": "gpu_mixed",
+        "candidate_value": 5.41158,
+        "unit": "ms",
+        "better": "lower"
+      },
+      {
+        "record": "M102",
+        "date": "2026-12-29",
+        "measure": "Two GPU versions",
+        "baseline": "gpu_serial_shared",
+        "baseline_value": 7.45493,
+        "candidate": "gpu_warp_shared",
+        "candidate_value": 4.69104,
+        "unit": "ms",
+        "better": "lower"
+      }
+    ]
+  },
+  {
+    "id": "30",
+    "headline": "19.80×",
+    "metric": "speedup",
+    "title": "Two trillion independent integer operations",
+    "category": "Compute",
+    "observation": "The RTX 5060 finished the Mix64 workload in 11.48 s including copies against 227.34 s for Ryzen SIMD.",
+    "limits": "Sum of 50 paired timings with one round per distinct input. Group sums and XORs were checked. Setup, oracle and logging were excluded.",
+    "calculation": "reference time ÷ candidate time",
+    "method": "time_ratio",
+    "measurements": [
+      {
+        "record": "M103",
+        "date": "2026-12-29",
+        "measure": "Distinct inputs",
+        "baseline": "Ryzen 7 SIMD",
+        "baseline_value": 227339.9293,
+        "candidate": "5060 with copies",
+        "candidate_value": 11480.9518,
+        "unit": "ms",
+        "better": "lower"
+      },
+      {
+        "record": "M104",
+        "date": "2026-12-29",
+        "measure": "Separate chained workload",
+        "baseline": "Ryzen 7 SIMD",
+        "baseline_value": 78330.7892,
+        "candidate": "5060 with transfers",
+        "candidate_value": 10383.76,
+        "unit": "ms",
+        "better": "lower"
+      }
+    ]
+  },
+  {
+    "id": "31",
+    "headline": "8.21×",
+    "metric": "speedup",
+    "title": "Processing 16.78 million Prism and Radix24 items",
+    "category": "Compute",
+    "observation": "A joined GPU pass took 2.79 ms versus 22.89 ms for eight CPU workers. Both returned a codec word, two transformed coordinates and a reset word.",
+    "limits": "Fastest fixed allowed configurations over two sessions. Input was already on the GPU. Moving it from the host costs extra.",
+    "calculation": "reference time ÷ candidate time",
+    "method": "time_ratio",
+    "measurements": [
+      {
+        "record": "M105",
+        "date": "2026-12-10",
+        "measure": "Single resident call",
+        "baseline": "CPU lut joined, 8 CPU workers",
+        "baseline_value": 22885.3,
+        "candidate": "GPU div joined, 128 threads/block",
+        "candidate_value": 2786.9,
+        "unit": "us",
+        "better": "lower"
+      }
+    ]
+  },
+  {
+    "id": "32",
+    "headline": "179.29×",
+    "metric": "speedup",
+    "title": "Returning 131,072 Notebook cases to the host",
+    "category": "Compute",
+    "observation": "POP! POP! took 0.200 ms on an RTX PRO 6000 versus 35.79 ms on one native CPU worker. The GPU timing included both transfers.",
+    "limits": "Nine alternating warm samples with full output comparison. This used a different GPU from the RTX 5060 and a single CPU worker.",
+    "calculation": "reference time ÷ candidate time",
+    "method": "time_ratio",
+    "measurements": [
+      {
+        "record": "M106",
+        "date": "2026-12-12",
+        "measure": "Host to host",
+        "baseline": "Native CPU, one worker",
+        "baseline_value": 35.791212,
+        "candidate": "CUDA pinned host return",
+        "candidate_value": 0.19963,
+        "unit": "ms/batch",
+        "better": "lower"
+      }
+    ]
+  },
+  {
+    "id": "33",
+    "headline": "9.08×",
+    "metric": "speedup",
+    "title": "Exact results after perturbing SIFT coordinates",
+    "category": "Search",
+    "observation": "The INT8 cutoff with FP64 refinement took 54.85 ms versus 498.09 ms for Faiss FP32 on 10,000 fractionally perturbed queries.",
+    "limits": "This stress test belongs to the cutoff study in 08. Refinement matched certified answers. Baseline FP32 differed on one query in the worse order.",
+    "calculation": "reference time ÷ candidate time",
+    "method": "time_ratio",
+    "measurements": [
+      {
+        "record": "M107",
+        "date": "2026-12-30",
+        "measure": "Fractional perturbation A",
+        "baseline": "Faiss FP32 FlatL2",
+        "baseline_value": 498.0853,
+        "candidate": "INT8 cutoff + FP64 refinement",
+        "candidate_value": 54.8486,
+        "unit": "ms",
+        "better": "lower"
+      },
+      {
+        "record": "M108",
+        "date": "2026-12-30",
+        "measure": "Fractional perturbation B",
+        "baseline": "Faiss FP32 FlatL2",
+        "baseline_value": 497.9817,
+        "candidate": "INT8 cutoff + FP64 refinement",
+        "candidate_value": 53.95745,
+        "unit": "ms",
+        "better": "lower"
+      }
+    ]
+  },
+  {
+    "id": "34",
+    "headline": "−57.42%",
+    "metric": "energy per batch",
+    "title": "Lower energy for exact FP64 search",
+    "category": "Compute",
+    "observation": "Across two rounds, the RTX 5060 averaged 39.65 mJ per verified top-ten batch versus 93.12 mJ for Ryzen.",
+    "limits": "Gross CPU package plus GPU board energy, including incidental consumption. A warm exact search workload establishes no general FP64 advantage.",
+    "calculation": "1 − mean GPU energy ÷ mean CPU energy over two rounds",
+    "method": "energy_reduction",
+    "measurements": [
+      {
+        "record": "M109",
+        "date": "2026-12-31",
+        "measure": "CPU + board, round A",
+        "baseline": "Ryzen CPU",
+        "baseline_value": 104.74849009801979,
+        "candidate": "RTX 5060 CUDA",
+        "candidate_value": 35.80305683355886,
+        "unit": "mJ/batch",
+        "better": "lower"
+      },
+      {
+        "record": "M110",
+        "date": "2026-12-31",
+        "measure": "CPU + board, round B",
+        "baseline": "Ryzen CPU",
+        "baseline_value": 81.49908609823571,
+        "candidate": "RTX 5060 CUDA",
+        "candidate_value": 43.504672767276766,
+        "unit": "mJ/batch",
+        "better": "lower"
+      },
+      {
+        "record": "M111",
+        "date": "2026-12-31",
+        "measure": "Median time A",
+        "baseline": "Ryzen CPU",
+        "baseline_value": 1.03035,
+        "candidate": "RTX 5060 CUDA",
+        "candidate_value": 0.3899,
+        "unit": "ms",
+        "better": "lower"
+      },
+      {
+        "record": "M112",
+        "date": "2026-12-31",
+        "measure": "Median time B",
+        "baseline": "Ryzen CPU",
+        "baseline_value": 0.9973,
+        "candidate": "RTX 5060 CUDA",
+        "candidate_value": 0.392,
+        "unit": "ms",
+        "better": "lower"
+      }
+    ]
+  },
+  {
+    "id": "35",
+    "headline": "1% → 10%",
+    "metric": "energy lead flips",
+    "title": "Finding where the CPU and GPU switch places",
+    "category": "Compute",
+    "observation": "At 1% eligibility the CPU used 3.53 mJ versus 14.69 mJ on CUDA. At 10% the GPU led 13.86 to 18.18 mJ. At 50% the GPU led 19.67 to 33.20 mJ.",
+    "limits": "Two rounds per prepared mask, gross package plus board per batch. Only three densities were sampled. Preparing new masks changes the cost.",
+    "calculation": "compare two rounds at each eligible fraction",
+    "method": "crossover",
+    "measurements": [
+      {
+        "record": "M113",
+        "date": "2026-12-31",
+        "measure": "1% eligible, A",
+        "baseline": "Ryzen CPU",
+        "baseline_value": 3.241185639692033,
+        "candidate": "RTX 5060 CUDA",
+        "candidate_value": 13.843685405853856,
+        "unit": "mJ/batch",
+        "better": "lower"
+      },
+      {
+        "record": "M114",
+        "date": "2026-12-31",
+        "measure": "1% eligible, B",
+        "baseline": "Ryzen CPU",
+        "baseline_value": 3.81444984372093,
+        "candidate": "RTX 5060 CUDA",
+        "candidate_value": 15.545277660948368,
+        "unit": "mJ/batch",
+        "better": "lower"
+      },
+      {
+        "record": "M115",
+        "date": "2026-12-31",
+        "measure": "10% eligible, A",
+        "baseline": "Ryzen CPU",
+        "baseline_value": 16.076280264553215,
+        "candidate": "RTX 5060 CUDA",
+        "candidate_value": 12.846322475274476,
+        "unit": "mJ/batch",
+        "better": "lower"
+      },
+      {
+        "record": "M116",
+        "date": "2026-12-31",
+        "measure": "10% eligible, B",
+        "baseline": "Ryzen CPU",
+        "baseline_value": 20.293400688437842,
+        "candidate": "RTX 5060 CUDA",
+        "candidate_value": 14.87301053545292,
+        "unit": "mJ/batch",
+        "better": "lower"
+      },
+      {
+        "record": "M117",
+        "date": "2026-12-31",
+        "measure": "50% eligible, A",
+        "baseline": "Ryzen CPU",
+        "baseline_value": 34.16821305841925,
+        "candidate": "RTX 5060 CUDA",
+        "candidate_value": 19.011963007303102,
+        "unit": "mJ/batch",
+        "better": "lower"
+      },
+      {
+        "record": "M118",
+        "date": "2026-12-31",
+        "measure": "50% eligible, B",
+        "baseline": "Ryzen CPU",
+        "baseline_value": 32.228078363659066,
+        "candidate": "RTX 5060 CUDA",
+        "candidate_value": 20.331985544217687,
+        "unit": "mJ/batch",
+        "better": "lower"
+      }
+    ]
+  },
+  {
+    "id": "36",
+    "headline": "−35.23%",
+    "metric": "histogram time",
+    "title": "Six CUDA histogram kernels",
+    "category": "Compute",
+    "observation": "Against shared counters, geometric mean time on the RTX 5060 fell from 12.49 to 8.09 microseconds across six histogram cases. Exact counters passed in all sessions.",
+    "limits": "Three local CUDA Graph replay sessions on resident data. Transfer time and remote competition ranking are outside this result.",
+    "calculation": "1 − candidate ÷ reference",
+    "method": "reduction",
+    "measurements": [
+      {
+        "record": "M119",
+        "date": "2026-12-18",
+        "measure": "Geometric mean time",
+        "baseline": "Shared counters and merge",
+        "baseline_value": 12.485755059421479,
+        "candidate": "Optimised histogram",
+        "candidate_value": 8.086608697484124,
+        "unit": "µs",
+        "better": "lower"
+      }
+    ]
+  },
+  {
+    "id": "37",
+    "headline": "91.73×",
+    "metric": "speedup",
+    "title": "Avoiding full decode in a retrieval proxy",
+    "category": "Search",
+    "observation": "A host-side index cut median lexical batch time from 627.02 to 6.84 ms. Gross package and board energy fell from 38.79 J to 0.421 J.",
+    "limits": "Synthetic repeated workload with exact replay in the harness. Setup and warmup were excluded. The index must be reused to earn back its cost.",
+    "calculation": "reference time ÷ candidate time",
+    "method": "time_ratio",
+    "measurements": [
+      {
+        "record": "M120",
+        "date": "2026-12-31",
+        "measure": "Median batch time",
+        "baseline": "Full decode",
+        "baseline_value": 627.0219,
+        "candidate": "Indexed access",
+        "candidate_value": 6.8354,
+        "unit": "ms",
+        "better": "lower"
+      },
+      {
+        "record": "M121",
+        "date": "2026-12-31",
+        "measure": "CPU + board per batch",
+        "baseline": "Full decode",
+        "baseline_value": 38793.111666666664,
+        "candidate": "Indexed access",
+        "candidate_value": 421.3864482924138,
+        "unit": "mJ/batch",
+        "better": "lower"
+      }
+    ]
+  },
+  {
+    "id": "38",
+    "headline": "−8.43%",
+    "metric": "package size",
+    "title": "Removing overhead from a billion-byte archive",
+    "category": "Compression",
+    "observation": "C38 Bare saved 25,839,926 bytes over Plain, from 306,575,532 to 280,735,606 including decoder and model. Round trip fell from 388.69 to 377.10 s.",
+    "limits": "One exploratory shared-host run per route on enwik9. LT33 in 07 remains substantially smaller.",
+    "calculation": "1 − candidate ÷ reference",
+    "method": "reduction",
+    "measurements": [
+      {
+        "record": "M122",
+        "date": "2027-01-01",
+        "measure": "Total package",
+        "baseline": "Plain",
+        "baseline_value": 306575532,
+        "candidate": "Bare",
+        "candidate_value": 280735606,
+        "unit": "bytes",
+        "better": "lower"
+      },
+      {
+        "record": "M123",
+        "date": "2027-01-01",
+        "measure": "Round trip",
+        "baseline": "Plain",
+        "baseline_value": 388.69385039999906,
+        "candidate": "Bare",
+        "candidate_value": 377.0987074000004,
+        "unit": "s",
+        "better": "lower"
+      }
+    ]
+  },
+  {
+    "id": "39",
+    "headline": "−8.27%",
+    "metric": "median decode time",
+    "title": "Faster decode for existing archives",
+    "category": "Compression",
+    "observation": "C40 Mask reduced median paired decode time by 8.27% across ten inputs with one worker. Total time went from 8.363 to 7.814 s.",
+    "limits": "Same format as Window. Median paired savings differ from the change in summed time. This compatible path missed the 30% target reached by Quad in 04.",
+    "calculation": "1 − median of ten Mask/Window decode ratios from the C40 results file",
+    "method": "paired_median",
+    "paired_seconds": [
+      [
+        0.6979138040042017,
+        0.6506807420009864
+      ],
+      [
+        0.415479946997948,
+        0.3828563779970864
+      ],
+      [
+        1.1899622880009701,
+        1.0895990209974116
+      ],
+      [
+        0.5968871689983644,
+        0.5419001799964462
+      ],
+      [
+        1.0174918129996513,
+        0.9765883000000031
+      ],
+      [
+        0.8178282590015442,
+        0.7468678959994577
+      ],
+      [
+        0.30272977600543527,
+        0.2764303040021332
+      ],
+      [
+        1.8687291309979628,
+        1.8274400530062849
+      ],
+      [
+        0.6123004580003908,
+        0.5626234879964613
+      ],
+      [
+        0.8434958569996525,
+        0.7594587319981656
+      ]
+    ],
+    "paired_bytes": [
+      3500000,
+      2000000,
+      6000000,
+      2750000,
+      5000000,
+      4000000,
+      1500000,
+      8000000,
+      2500000,
+      3250000
+    ],
+    "measurements": [
+      {
+        "record": "M124",
+        "date": "2027-01-01",
+        "measure": "Sum of ten decode times",
+        "baseline": "Window",
+        "baseline_value": 8.362818502006121,
+        "candidate": "Mask",
+        "candidate_value": 7.814445093994436,
+        "unit": "s",
+        "better": "lower"
+      }
+    ]
+  },
+  {
+    "id": "40",
+    "headline": "−11.76%",
+    "metric": "batch time",
+    "title": "Scheduling large files first",
+    "category": "Compression",
+    "observation": "The Silesia batch fell from 432.89 to 381.97 ms when workers took the largest files first instead of using the ordinary parallel file queue.",
+    "limits": "Full in-memory serialization, parsing, restoration and byte checks. Staging and hashing were excluded. This measures a different operation from the reads in 13.",
+    "calculation": "1 − candidate ÷ reference",
+    "method": "reduction",
+    "measurements": [
+      {
+        "record": "M125",
+        "date": "2027-01-01",
+        "measure": "Full batch",
+        "baseline": "Parallel file queue",
+        "baseline_value": 0.4328873000049498,
+        "candidate": "Largest files first",
+        "candidate_value": 0.3819748999958392,
+        "unit": "s/work",
+        "better": "lower"
+      }
+    ]
+  },
+  {
+    "id": "41",
+    "headline": "9.78×",
+    "metric": "speedup",
+    "title": "Ohio clock census through one million",
+    "category": "Maths & simulation",
+    "observation": "The RTX 5060 returned the census in 8.16 s versus 79.84 s for 16 OpenMP CPU threads. All three GPU outputs matched the CPU byte for byte.",
+    "limits": "Median of three alternating runs per route on a quiet host. The scope ends at one million.",
+    "calculation": "reference time ÷ candidate time",
+    "method": "time_ratio",
+    "measurements": [
+      {
+        "record": "M126",
+        "date": "2026-12-18",
+        "measure": "Time to host output",
+        "baseline": "CPU C/OpenMP 16 threads, median of 3",
+        "baseline_value": 79.8427,
+        "candidate": "RTX 5060 driver-API PTX host-to-host, median of 3",
+        "candidate_value": 8.1606,
+        "unit": "s",
+        "better": "lower"
+      }
+    ]
+  },
+  {
+    "id": "42",
+    "headline": "−30.28%",
+    "metric": "p95 latency",
+    "title": "Retrieving memory during concurrent writes",
+    "category": "Search",
+    "observation": "Primitive Memory with Qdrant exact search cut p95 from 61.72 to 43.03 ms against the local backend. Gross energy fell from 4.66 to 2.81 J per query.",
+    "limits": "Three paired windows with 384 readable items out of 512 synthetic Holons. Both returned the same IDs. The workload included unrelated writes.",
+    "calculation": "1 − candidate ÷ reference",
+    "method": "reduction",
+    "measurements": [
+      {
+        "record": "M127",
+        "date": "2027-01-01",
+        "measure": "Request p95",
+        "baseline": "Local scorer",
+        "baseline_value": 61.722788,
+        "candidate": "Qdrant exact REST",
+        "candidate_value": 43.0301495,
+        "unit": "ms",
+        "better": "lower"
+      },
+      {
+        "record": "M128",
+        "date": "2027-01-01",
+        "measure": "CPU + board",
+        "baseline": "Local scorer",
+        "baseline_value": 4.6612122222,
+        "candidate": "Qdrant exact REST",
+        "candidate_value": 2.8108877777777774,
+        "unit": "J/query",
+        "better": "lower"
+      }
+    ]
+  },
+  {
+    "id": "43",
+    "headline": "−82.17%",
+    "metric": "resident memory",
+    "title": "A smaller memory footprint for vector search",
+    "category": "Search",
+    "observation": "CertScan used 57.77 MiB versus 323.89 MiB host RSS for Faiss CPU Flat on arXiv vectors with 10% eligibility.",
+    "limits": "192 queries over three passes. The Faiss CPU selector was faster at 0.253 versus 0.645 ms, using 456.37 MiB.",
+    "calculation": "1 − candidate ÷ reference",
+    "method": "reduction",
+    "measurements": [
+      {
+        "record": "M129",
+        "date": "2027-01-01",
+        "measure": "Host RSS",
+        "baseline": "Faiss CPU Flat",
+        "baseline_value": 323.89453125,
+        "candidate": "Primitive CertScan VNNI",
+        "candidate_value": 57.765625,
+        "unit": "MiB",
+        "better": "lower"
+      },
+      {
+        "record": "M130",
+        "date": "2027-01-01",
+        "measure": "Query p95",
+        "baseline": "Faiss CPU selector",
+        "baseline_value": 0.25263925,
+        "candidate": "Primitive CertScan VNNI",
+        "candidate_value": 0.64511025,
+        "unit": "ms",
+        "better": "lower"
+      },
+      {
+        "record": "M131",
+        "date": "2027-01-01",
+        "measure": "Host RSS",
+        "baseline": "Faiss CPU Flat",
+        "baseline_value": 323.89453125,
+        "candidate": "Faiss CPU selector",
+        "candidate_value": 456.3671875,
+        "unit": "MiB",
+        "better": "lower"
+      }
+    ]
+  },
+  {
+    "id": "44",
+    "headline": "30/30",
+    "metric": "answers matched",
+    "title": "Every public AIME 2026 integer matched",
+    "category": "Maths & simulation",
+    "observation": "PROOF and OHIO each returned all 30 public answers with question-specific Python assistance. The two records cover the same 30 problems.",
+    "limits": "Public questions with assisted solutions. This does not establish blind contest performance, model-only ability or an official placement.",
+    "calculation": "candidate count ÷ test set size",
+    "method": "count",
+    "total": 30,
+    "measurements": [
+      {
+        "record": "M132",
+        "date": "2026-12-17",
+        "measure": "Public answers matched",
+        "baseline": "Last short integer",
+        "baseline_value": 0,
+        "candidate": "PROOF with Python",
+        "candidate_value": 30,
+        "unit": "correct answers",
+        "better": "higher"
+      },
+      {
+        "record": "M133",
+        "date": "2026-12-17",
+        "measure": "Public answers matched",
+        "baseline": "Qwen 0.5B / direct CPU",
+        "baseline_value": 0,
+        "candidate": "OHIO / Codex + Python",
+        "candidate_value": 30,
+        "unit": "correct of 30",
+        "better": "higher"
+      }
+    ]
+  },
+  {
+    "id": "45",
+    "headline": "253/256",
+    "metric": "completed",
+    "title": "A chromatic pilot carried over to WebAssembly",
+    "category": "Maths & simulation",
+    "observation": "The trained network cleared 253 of 256 unseen courses versus 252 for its teacher and 37 for the classic rule. Built-in completions rose from 23 to 89 of 94 with the cue input set to zero.",
+    "limits": "Simulator and WebAssembly scores agreed. A one-course edge over the teacher is too small for a broad superiority claim.",
+    "calculation": "candidate count ÷ test set size",
+    "method": "count",
+    "total": 256,
+    "measurements": [
+      {
+        "record": "M134",
+        "date": "2026-12-14",
+        "measure": "Unseen courses",
+        "baseline": "Chromatic teacher rule",
+        "baseline_value": 252,
+        "candidate": "Trained chromatic network",
+        "candidate_value": 253,
+        "unit": "courses",
+        "better": "higher"
+      },
+      {
+        "record": "M135",
+        "date": "2026-12-14",
+        "measure": "Unseen courses",
+        "baseline": "Classic teacher rule",
+        "baseline_value": 37,
+        "candidate": "Chromatic teacher rule",
+        "candidate_value": 252,
+        "unit": "courses",
+        "better": "higher"
+      },
+      {
+        "record": "M136",
+        "date": "2026-12-14",
+        "measure": "Built-in courses, cue zeroed",
+        "baseline": "Classic network",
+        "baseline_value": 23,
+        "candidate": "Chromatic network with cue input set to zero",
+        "candidate_value": 89,
+        "unit": "courses",
+        "better": "higher"
+      }
+    ]
+  },
+  {
+    "id": "46",
+    "headline": "−73.27%",
+    "metric": "p95 latency",
+    "title": "Reducing browser tail latency and CPU energy",
+    "category": "Systems",
+    "observation": "On a fixed 288-request test, Air Gearbox brought p95 from 165.52 to 44.24 ms against Headless Shell. CPU energy per request dropped from 4.64 to 0.67 J.",
+    "limits": "All requested outputs matched. A different mixed workload exposed a serious regression, leading to the capability check in 19.",
+    "calculation": "1 − candidate ÷ reference",
+    "method": "reduction",
+    "measurements": [
+      {
+        "record": "M137",
+        "date": "2027-01-01",
+        "measure": "Fixed block p95",
+        "baseline": "Fixed Headless Shell",
+        "baseline_value": 165.5218000014429,
+        "candidate": "Gearbox",
+        "candidate_value": 44.236699999601115,
+        "unit": "ms",
+        "better": "lower"
+      },
+      {
+        "record": "M138",
+        "date": "2027-01-01",
+        "measure": "CPU per verified request",
+        "baseline": "Fixed Headless Shell",
+        "baseline_value": 4.6388652604375,
+        "candidate": "Gearbox",
+        "candidate_value": 0.6702181770875,
+        "unit": "J",
+        "better": "lower"
+      },
+      {
+        "record": "M064",
+        "date": "2027-01-01",
+        "measure": "Different mixed queue p95",
+        "baseline": "Fixed Headless Shell",
+        "baseline_value": 153.3661000066786,
+        "candidate": "Gearbox",
+        "candidate_value": 3053.580599997076,
+        "unit": "ms",
+        "better": "lower"
+      }
+    ]
+  },
+  {
+    "id": "47",
+    "headline": "−51.89%",
+    "metric": "shell size",
+    "title": "A browser executable under 100 KB",
+    "category": "Systems",
+    "observation": "Sharing the C++ runtime reduced the Air two-page browser executable from 203,264 to 97,792 bytes with the tested features retained.",
+    "limits": "The size covers the shell alone. The smaller build depends on the installed Visual C++ runtime.",
+    "calculation": "1 − candidate ÷ reference",
+    "method": "reduction",
+    "measurements": [
+      {
+        "record": "M139",
+        "date": "2027-01-01",
+        "measure": "Shell size",
+        "baseline": "Original",
+        "baseline_value": 203264,
+        "candidate": "Shared runtime",
+        "candidate_value": 97792,
+        "unit": "B",
+        "better": "lower"
+      }
+    ]
+  },
+  {
+    "id": "48",
+    "headline": "5.29×",
+    "metric": "speedup",
+    "title": "A sustained filename workload against SQLite",
+    "category": "Search",
+    "observation": "FileMatch returned the same 173,771 occurrences across 104 requests in 2.54 ms versus 13.44 ms for SQLite.",
+    "limits": "Three windows on a warmed in-process index. Different boundary from the HTTP comparison in 24. Rebuilding the index adds work.",
+    "calculation": "reference time ÷ candidate time",
+    "method": "time_ratio",
+    "measurements": [
+      {
+        "record": "M140",
+        "date": "2027-01-01",
+        "measure": "Sustained batch",
+        "baseline": "SQLite",
+        "baseline_value": 13.44445499998983,
+        "candidate": "FileMatch",
+        "candidate_value": 2.5399872727244985,
+        "unit": "ms",
+        "better": "lower"
+      },
+      {
+        "record": "M141",
+        "date": "2027-01-01",
+        "measure": "CPU per query",
+        "baseline": "SQLite",
+        "baseline_value": 6.1913050698776235,
+        "candidate": "FileMatch",
+        "candidate_value": 1.1222871502972027,
+        "unit": "mJ",
+        "better": "lower"
+      }
+    ]
+  },
+  {
+    "id": "49",
+    "headline": "2.48×",
+    "metric": "speedup",
+    "title": "Exact neighbours behind fresh 1% filters",
+    "category": "Search",
+    "observation": "On a new set of 64 queries, Subset KNN took 0.976 ms versus 2.419 ms for NumPy and 8.229 ms for SciPy, with identical output.",
+    "limits": "Three warm in-process windows. Earlier SIFT testing went the other way at 2.527 ms versus 2.037 ms for NumPy.",
+    "calculation": "reference time ÷ candidate time",
+    "method": "time_ratio",
+    "measurements": [
+      {
+        "record": "M142",
+        "date": "2027-01-01",
+        "measure": "Fresh mask",
+        "baseline": "NumPy",
+        "baseline_value": 2.418948333373313,
+        "candidate": "Subset KNN",
+        "candidate_value": 0.9760316666264165,
+        "unit": "ms",
+        "better": "lower"
+      },
+      {
+        "record": "M143",
+        "date": "2027-01-01",
+        "measure": "Fresh mask",
+        "baseline": "SciPy",
+        "baseline_value": 8.228514166633735,
+        "candidate": "Subset KNN",
+        "candidate_value": 0.9760316666264165,
+        "unit": "ms",
+        "better": "lower"
+      },
+      {
+        "record": "M144",
+        "date": "2027-01-01",
+        "measure": "Earlier SIFT test",
+        "baseline": "NumPy",
+        "baseline_value": 2.0365008333101287,
+        "candidate": "Subset KNN",
+        "candidate_value": 2.527132499987298,
+        "unit": "ms",
+        "better": "lower"
+      }
+    ]
+  },
+  {
+    "id": "50",
+    "headline": "−27.90%",
+    "metric": "round-trip time",
+    "title": "Six Git trees encoded and restored",
+    "category": "Compression",
+    "observation": "The two-section HN31 inventory format brought median round trip from 27.79 to 20.04 s versus PB18.",
+    "limits": "Four runs per profile in alternating order on a shared machine. The follow-up was chosen after seeing the first pair.",
+    "calculation": "1 − candidate ÷ reference",
+    "method": "reduction",
+    "measurements": [
+      {
+        "record": "M145",
+        "date": "2026-12-31",
+        "measure": "Median round trip",
+        "baseline": "PB18 / two sections",
+        "baseline_value": 27.791680699999688,
+        "candidate": "HN31 / two sections",
+        "candidate_value": 20.03862530000015,
+        "unit": "s",
+        "better": "lower"
+      }
+    ]
+  }
+]
