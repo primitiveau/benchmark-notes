@@ -15,7 +15,6 @@ The collection includes the controls that beat us, from Zstandard on a billion b
 | [The order we pack files matters](posts/05-silesia-archive.md) | Silesia encode and byte-verified restore, with archive size held fixed for the lead comparison |
 | [337 MiB for Primitive Air in WebXPRT](posts/06-browser-memory.md) | Official suite scores alongside private resident RAM |
 | [Why Qdrant stayed opt-in](posts/07-memory-under-ingest.md) | The local Memory scorer led on latency and energy under concurrent writes |
-
 | [Exact retrieval on the RTX 5060 at batch size one and 32](posts/08-rtx5060-quantization-and-batching.md) | Three repeated windows per route and eligibility band, with accuracy, service time and energy |
 
 [Download the measurements used in these posts](measurements.csv). These are local results on the stated machines and fixtures. The CSV identifies the metric and timing boundary for each row.
