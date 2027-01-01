@@ -1,16 +1,12 @@
-# 1.02 ms on DBpedia and a 36 ms tail on arXiv
+# Single-query latency on DBpedia and arXiv
 
-We changed our Primitive CUDA path so a single request refines the one real query in the GPU layout. On about 51,000 DBpedia embeddings, it went from **87.45 ms to 1.02 ms p95**. Faiss GPU Flat came in at **2.33 ms p95** on the same RTX 5060. The candidate and Faiss both matched exact top-10 on every held-out DBpedia query.
+Restricting CUDA refinement to the active query slot reduced p95 latency on DBpedia from 87.452 to 1.023 ms. On arXiv, median latency fell from 38.245 to 1.049 ms. The same 17 of 192 arXiv queries exceeded 20 ms in all three passes with single-slot refinement.
 
-Then we tried the same path on arXiv. It had a **1.05 ms median**, but the same **17 of 192 queries** took over 20 ms in each of three passes. That pushed p95 to **35.97 ms**. Faiss GPU Flat held **0.89 ms p95**.
-
-Those 17 queries are the next profiling fixture. A clean median can hide a slow path that your users keep hitting.
-
-| Full corpus | Primitive single-query p95 | Faiss GPU Flat p95 | Recall@10 for both |
+| Corpus | Faiss GPU Flat p95 | Primitive 16-slot p95 | Primitive single-slot p95 |
 |---|---:|---:|---:|
-| DBpedia, 50,952 × 1,536 | 1.023 ms | 2.327 ms | 100% |
-| arXiv, 50,000 × 768 | 35.968 ms | 0.892 ms | 100% |
+| DBpedia, 50,952 × 1,536 | 2.327 ms | 87.452 ms | 1.023 ms |
+| arXiv, 50,000 × 768 | 0.892 ms | 39.652 ms | 35.968 ms |
 
-One warm client on Windows and WSL. Per corpus we used 192 held-out queries, three timed passes, and exhaustive FP64 squared Euclidean search as the reference.
+All three implementations achieved 100% Recall@10 on both corpora against exhaustive FP64 search using squared Euclidean distance. A single client issued 192 held-out queries per corpus in each of three timed passes after warmup. The tests used an RTX 5060 on Windows and WSL.
 
 [DBpedia embeddings](https://huggingface.co/datasets/Qdrant/dbpedia-entities-openai3-text-embedding-3-small-1536-100K) · [arXiv embeddings](https://huggingface.co/datasets/lkuffo/arxiv-papers-gte-embeddings) · [Published measurements](../measurements.csv)

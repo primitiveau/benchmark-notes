@@ -1,6 +1,6 @@
-# Exact retrieval on the RTX 5060 at batch size one and 32
+# Batch size and retrieval performance on the RTX 5060
 
-On two prepared embedding corpora, single-query CUDA routes reduced tail latency against Faiss GPU Flat FP32. Prepared Faiss batches of 32 delivered the most throughput and used about one fifteenth of the gross energy per query of the single-query Faiss control. Batching also increased service p95 on both corpora.
+Increasing the Faiss GPU Flat FP32 batch size from 1 to 32 reduced gross energy per query by 93.6% on arXiv and 93.3% on DBpedia. Throughput increased on both corpora. The 95th percentile of batch service time rose from 0.862 to 1.336 ms on arXiv and from 1.362 to 2.176 ms on DBpedia.
 
 | Full corpus | Route | Batch | p95 service | Queries/s | Gross mJ/query |
 |---|---|---:|---:|---:|---:|
@@ -11,10 +11,12 @@ On two prepared embedding corpora, single-query CUDA routes reduced tail latency
 | DBpedia | FP16 Faiss shortlist with FP64 refinement of 32 candidates | 1 | 1.008 ms | 1,168 | 122.01 |
 | DBpedia | Faiss GPU Flat FP32 | 32 | 2.176 ms | 16,961 | 10.65 |
 
-Each route has three longer confirmation windows per corpus and eligibility band. The table uses median window p95 and throughput. Energy is total gross CPU-package and GPU-board joules divided by the number of completed queries across the three windows. The RTX 5060 and Ryzen 7 8745HX ran Windows and WSL with four logical CPUs available to the benchmark container. Windows include host query upload and ID return. Prepared batches exclude arrival queue time. Index construction and warmup take place before the timed window.
+Each row summarizes three measurement windows at full eligibility. Throughput and p95 are medians of the corresponding window statistics. Energy per query is the sum of CPU-package and GPU-board joules across the three windows divided by the total number of completed queries.
 
-The fixtures have 50,000 arXiv vectors of dimension 768 and 50,952 DBpedia vectors of dimension 1,536. The panel repeats 192 held-out queries on the same prepared subset at 10%, 50%, and 100% eligibility. The oracle uses exhaustive FP64 squared Euclidean distance and allows tied neighbors at the tenth-place cutoff. The tabled routes each matched all 192 literal top-10 sets and returned stable ordered results in every confirmation window. At 10% arXiv, the CUDA device-merge candidate changed its ordered output in two of three windows, so it did not qualify. The screen also recorded misses for reduced precision and partial-coordinate shortlists.
+The test used 50,000 arXiv vectors with 768 dimensions and 50,952 DBpedia vectors with 1,536 dimensions. Each corpus had 192 held-out queries. The full experiment also tested fixed subsets with 10% and 50% eligibility.
 
-These are local scoring measurements on prepared indexes. End-to-end Memory requests with access changes, writes and recovery are a separate workload. The local scorer remains the default for that workload. [Memory under ingestion](07-memory-under-ingest.md)
+All six configurations in the table returned the same top-ten sets as exhaustive FP64 search on every query. At 10% eligibility on arXiv, the CUDA device-merge implementation returned the correct sets but changed their order in two of three windows. Several reduced-precision and partial-coordinate methods missed neighbors in the initial screening.
 
-[All 54 confirmation windows](08-rtx5060-confirmation.csv) · [All 126 screening cells](08-rtx5060-screen.csv) · [arXiv embeddings](https://huggingface.co/datasets/lkuffo/arxiv-papers-gte-embeddings) · [DBpedia embeddings](https://huggingface.co/datasets/Qdrant/dbpedia-entities-openai3-text-embedding-3-small-1536-100K)
+The benchmark ran on an RTX 5060 and Ryzen 7 8745HX under Windows and WSL, with four logical CPUs assigned to the container. Timings include query upload and return of result IDs. The measurements exclude index construction, warmup and waiting for queries to form a batch.
+
+[Retrieval under concurrent writes](07-memory-under-ingest.md) · [All 54 confirmation windows](08-rtx5060-confirmation.csv) · [All 126 screening cells](08-rtx5060-screen.csv) · [arXiv embeddings](https://huggingface.co/datasets/lkuffo/arxiv-papers-gte-embeddings) · [DBpedia embeddings](https://huggingface.co/datasets/Qdrant/dbpedia-entities-openai3-text-embedding-3-small-1536-100K)

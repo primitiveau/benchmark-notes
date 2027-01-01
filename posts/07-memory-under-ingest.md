@@ -1,11 +1,14 @@
-# Why Qdrant stayed opt-in
+# Primitive Memory retrieval under concurrent writes
 
-We wired Qdrant exact REST into Primitive Memory and tested it through the real retrieval path. The on-disk fixture passed tenant isolation, permission revocation before delivery, and tombstone replay after process kills.
+For 96 readable records, local scoring had a p95 latency of 4.52 ms and Qdrant exact REST had a p95 latency of 12.50 ms. Both returned the expected top ten for all 96 queries.
 
-Then we timed both backends under roughly **32 canonical writes per second** from a second tenant. With the same 96 authorized memories and exact top-10 answers, the local scorer came in at **4.52 ms p95 and 0.289 J/query**. Qdrant came in at **12.50 ms p95 and 0.526 J/query**.
+| Backend | p95 latency | Gross energy per query | Concurrent writes per second |
+|---|---:|---:|---:|
+| Local scorer | 4.52 ms | 0.289 J | 31.9 |
+| Qdrant exact REST | 12.50 ms | 0.526 J | 32.1 |
 
-We kept the local scorer as the default and left the Qdrant feature flag available. The next measurement we want is full retrieval at larger authorized sets, with projection work moved off the request path.
+The test used the Primitive Memory retrieval API with synthetic records stored on disk. A second tenant wrote to SQLite during the queries. Timings include permission checks, projection synchronization and result assembly. Receipt logging was disabled for both backends. Exhaustive dot-product search supplied the reference results. Energy includes gross CPU-package and GPU-board consumption during reads and writes on a Ryzen 7 8745HX and RTX 5060.
 
-This was a synthetic, on-disk fixture on a Ryzen 7 8745HX and RTX 5060. Energy covers gross CPU package and GPU board draw during the measured reads and writes.
+The integration passed checks for tenant isolation, permission revocation before delivery and replay of deletions after a process restart. Local scoring remains the default. Qdrant is available through the backend feature flag.
 
 [Qdrant exact query API](https://api.qdrant.tech/api-reference/search/query-points) · [Published measurements](../measurements.csv)

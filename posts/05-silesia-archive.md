@@ -1,9 +1,9 @@
-# The order we pack files matters
+# File scheduling for Zstandard compression on Silesia
 
-We took the same 12 Silesia files and the same Zstd 3 setting, then gave the largest files to the parallel workers first. The full archive-and-restore time went from **0.884 s to 0.382 s**, with both archives measuring **66,138,522 bytes**. Every restored file was checked byte for byte.
+With four workers, scheduling the largest files first reduced median archive and restore time from 0.433 to 0.382 s (11.76%). The sequential baseline took 0.884 s. All three configurations produced 66,138,522-byte archives and restored all 12 files byte for byte.
 
-The parallel queue before largest-first scheduling took **0.433 s**. That explains where the gain came from. Running files in parallel made the biggest difference, and scheduling the long files early shaved another **11.8%** off the parallel median.
+Median CPU-package energy was 46.01 J for sequential processing and 23.11 J for the largest-first schedule. The meter included concurrent CPU activity on the shared Ryzen 7 8745HX.
 
-The same full round trip used **46.01 J versus 23.11 J** of gross CPU-package energy on our shared Ryzen 7 8745HX workstation. This was one corpus and three shuffled rounds, timed from resident input through archive serialization and verified restore.
+The experiment used Zstandard level 3 and three rounds with randomized execution order. Timing began with the inputs in memory and included compression, archive serialization, decompression and verification.
 
 [Silesia corpus](https://sun.aei.polsl.pl/~sdeor/index.php?page=silesia) · [Zstandard](https://github.com/facebook/zstd) · [Published measurements](../measurements.csv)

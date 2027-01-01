@@ -1,9 +1,13 @@
-# 337 MiB for Primitive Air in WebXPRT
+# Primitive Air memory use and browser benchmark scores
 
-Primitive Air used **337 MiB of private working set** in a WebXPRT 5 run on our Windows workstation. Chrome used **1,145 MiB**. The reported scores were **96** and **99**, respectively.
+Primitive Air used less private resident memory and recorded lower scores in all three comparisons. The largest memory difference was 808 MiB in WebXPRT 5. The largest relative score difference was 16.6% in MotionMark.
 
-The amount saved depended on the workload. In Speedometer 3.1, Air used **521 MiB** and scored **32.95**, while ungoogled Chromium used **772 MiB** and scored **33.15**. In MotionMark at 60 fps, Air used **572 MiB** to Edge’s **606 MiB** and scored **16.6% lower**.
+| Benchmark | Comparison browser | Air memory | Comparison memory | Air score | Comparison score |
+|---|---|---:|---:|---:|---:|
+| WebXPRT 5 | Chrome | 337 MiB | 1,145 MiB | 96 | 99 |
+| Speedometer 3.1 | Ungoogled Chromium | 521 MiB | 772 MiB | 32.95 | 33.15 |
+| MotionMark 1.3.2, 60 fps | Edge | 572 MiB | 606 MiB | 4,231.51 | 5,070.76 |
 
-We measured the process tree’s private resident RAM just after each vendor score. Speedometer uses medians from two alternating launches per browser. WebXPRT and MotionMark each had one completed Air run. The graphics result gives us a clear place to look next.
+Memory is the private working set of the browser process tree immediately after each benchmark reported its score. Speedometer values are medians from two alternating launches per browser. WebXPRT and MotionMark each had one completed Air run. Tests ran on Windows 11 with a Ryzen 7 8745HX and an RTX 5060.
 
 [WebXPRT 5](https://www.principledtechnologies.com/wx5/) · [Speedometer 3.1](https://browserbench.org/Speedometer3.1/) · [MotionMark 1.3.2](https://browserbench.org/MotionMark1.3.2/) · [Published measurements](../measurements.csv)
