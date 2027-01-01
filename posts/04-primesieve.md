@@ -1,9 +1,19 @@
-# 7.3% less time on a full Primesieve run
+# Primesieve 13.0 at 10¹³ with two EratMedium alignment cutoffs
 
-We changed the alignment cutoff in the medium-prime stage of Primesieve 13.0 and reran the full native Windows CLI count through **10¹³**. The median went from **222.285 s to 206.007 s** on a Ryzen 7 8745HX. Both builds counted **346,065,536,839 primes** and passed the upstream self-test.
+Increasing the EratMedium alignment cutoff from ½ to ¾ of the sieve size reduced median sieve time by 7.32% in the interleaved series. The result varied with run order in two subsequent pairs. In each pair, the first build finished sooner and consumed more CPU-package energy.
 
-There were three stock runs and two tuned runs. The two local paired improvements were **4.57% and 8.17%**, with the candidate order reversed in the second block. A separate smaller-chunk experiment was **6.42% slower** than the stock median.
+| Comparison | Stock (½) | Modified (¾) | Change from stock |
+|---|---:|---:|---:|
+| Interleaved series, median (3 stock, 2 modified) | 222.285 s | 206.007 s | −7.32% |
+| Stock first | 173.126 s | 185.099 s | +6.92% |
+| Modified first | 209.868 s | 183.923 s | −12.36% |
 
-We’ll keep those repetitions and the loss beside the headline. The shared workstation had enough background load that a single good run would have been a poor basis for a claim.
+The three interleaved stock runs ranged from 185.163 to 225.956 s. That 40.793 s spread exceeded the 16.278 s difference between medians. Only one of the nine runs in the series met the pre-run CPU load limit of 12.5%.
 
-[Primesieve](https://github.com/kimwalisch/primesieve) · [Public workload profile](https://openbenchmarking.org/test/pts/primesieve-1.14.1) · [Published measurements](../measurements.csv)
+Linear interpolation between adjacent stock runs gave estimated reductions of 4.57% and 8.17% at the two modified runs’ midpoints. A separate EratSmall variant with a 24 KiB chunk limit increased median time by 6.42% relative to stock.
+
+All four builds passed the upstream self-test. All 13 runs returned 346,065,536,839 primes. The table reports CLI sieve time on Windows 11, AMD Ryzen 7 8745HX, 16 threads, with automatic sieve sizing. CPU-package energy includes concurrent processes.
+
+`primesieve 1e13 --quiet --time --count=1 --threads=16`
+
+[Individual runs](04-primesieve-runs.csv) · [Summary measurements](../measurements.csv) · [Primesieve](https://github.com/kimwalisch/primesieve) · [OpenBenchmarking workload](https://openbenchmarking.org/test/pts/primesieve-1.14.1)
