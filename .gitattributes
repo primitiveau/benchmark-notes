@@ -1,0 +1,2 @@
+# Preserve the byte sequences verified by fifty/SHA256SUMS on Windows.
+fifty/** text=auto eol=lf
